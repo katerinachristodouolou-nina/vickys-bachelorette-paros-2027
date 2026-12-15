@@ -1,11 +1,12 @@
-# Vicky's Bachelorette Weekend · Paros · est. 2027
+# The Bach Club · Vicky's Bachelorette Weekend est. 2027
 
-A single-page website for Vicky's bachelorette weekend in Paros, Greece, shared with the bridesmaids. Hosted on GitHub Pages from the `main` branch (root).
+A website (three tabs: Welcome, The Trip, The Crew — hash routing in one file) for Vicky's bachelorette weekend in Paros, Greece, shared with the bridesmaids. Hosted on GitHub Pages from the `main` branch (root).
 
 ## How the site is built
 - Everything lives in `index.html`: HTML, CSS (in `<style>`) and JavaScript (in `<script>`). No build step, no frameworks.
-- All party content (bride, dates, itinerary, packing list, dress codes, costs, crew) lives in the `PARTY` object near the bottom of `index.html`. Change content there, not in the HTML markup.
-- Colours are CSS variables in `:root` (blush, rose, gold, cream). Fonts: Cormorant Garamond (headings) and DM Sans (body), loaded from Google Fonts.
+- All party content (title, blurb, bride's note, countdown date, itinerary, villa, costs, deadlines, crew) lives in the `PARTY` object near the bottom of `index.html`. Change content there, not in the HTML markup.
+- Theme: "Seashells & Wedding Bells" — pearl, white, cream, brown and red. Colours are CSS variables in `:root`. Fonts: Playfair Display (headings), Pinyon Script (red script accents), Jost (body).
+- Villa photos live in `images/stay/`; crew photos go in `images/crew/<firstname>.jpg` (lowercase) and show on polaroids in black and white, with a shell placeholder until added.
 
 ## Rules
 - Keep it one self-contained `index.html` unless asked otherwise. Images go in an `images/` folder.
