@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Toast — Bachelorette Weekend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#f7dfe0; --blush-deep:#e9b8bb; --rose:#c76b78; --gold:#b8914a; --gold-soft:#e8d3a6;
+    --ink:#3a2a2e; --cream:#fffaf6; --muted:#7d6a6e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1}
+  a{color:var(--rose)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,250,246,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold-soft)}
+  nav ul{list-style:none;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px}
+  nav a{text-decoration:none;color:var(--ink);font-size:.85rem;font-weight:500;padding:6px 12px;border-radius:999px;letter-spacing:.02em}
+  nav a:hover{background:var(--blush)}
+
+  /* hero */
+  .hero{position:relative;text-align:center;padding:90px 22px 80px;overflow:hidden;
+    background:radial-gradient(ellipse at top,var(--blush) 0%,var(--cream) 70%)}
+  .hero .eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:.75rem;color:var(--gold);font-weight:700}
+  .hero h1{font-size:clamp(3rem,10vw,5.6rem);margin:14px 0 6px;color:var(--ink)}
+  .hero h1 em{color:var(--rose);font-style:italic}
+  .hero .sub{font-size:1.1rem;color:var(--muted)}
+  .hero .meta{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+  .pill{border:1px solid var(--gold);color:var(--gold);padding:6px 16px;border-radius:999px;font-size:.9rem;font-weight:500;background:#fff}
+  .sparkle{position:absolute;color:var(--gold);opacity:.55;animation:float 6s ease-in-out infinite;pointer-events:none}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(20deg)}}
+
+  /* countdown */
+  .countdown{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+  .unit{background:#fff;border:1px solid var(--gold-soft);border-radius:16px;min-width:78px;padding:14px 10px;box-shadow:0 6px 20px rgba(199,107,120,.08)}
+  .unit b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--rose);line-height:1}
+  .unit span{font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+  .cd-done{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--rose)}
+
+  /* sections */
+  section{padding:70px 0}
+  section:nth-of-type(even){background:linear-gradient(180deg,#fff 0%,var(--cream) 100%)}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(2.2rem,6vw,3rem)}
+  .sec-head p{color:var(--muted)}
+  .divider{width:60px;height:2px;background:var(--gold);margin:14px auto 0}
+
+  /* itinerary */
+  .days{display:grid;gap:22px}
+  .day{background:#fff;border:1px solid var(--gold-soft);border-radius:20px;padding:26px 26px 18px}
+  .day h3{font-size:1.7rem;color:var(--rose)}
+  .day .theme{font-size:.85rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+  .event{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:10px 0;border-top:1px dashed var(--blush-deep)}
+  .event:first-of-type{border-top:none}
+  .event time{font-weight:700;color:var(--ink);font-size:.9rem}
+  .event strong{display:block}
+  .event small{color:var(--muted)}
+
+  /* pack + dress */
+  .two{display:grid;gap:22px;grid-template-columns:1fr}
+  @media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+  .card{background:#fff;border:1px solid var(--gold-soft);border-radius:20px;padding:26px}
+  .card h3{font-size:1.6rem;margin-bottom:12px}
+  .checklist{list-style:none}
+  .checklist li{padding:7px 0}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .checklist input{accent-color:var(--rose);width:18px;height:18px;margin-top:3px;flex-shrink:0}
+  .checklist input:checked + span{text-decoration:line-through;color:var(--muted)}
+  .dress{padding:10px 0;border-top:1px dashed var(--blush-deep)}
+  .dress:first-of-type{border-top:none}
+  .dress b{color:var(--rose)}
+  .swatches{display:flex;gap:6px;margin-top:6px}
+  .swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.08);display:inline-block}
+
+  /* costs */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--gold-soft)}
+  th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--blush)}
+  th{background:var(--blush);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+  td:last-child,th:last-child{text-align:right}
+  tfoot td{font-weight:700;background:var(--cream)}
+  .note{margin-top:16px;background:var(--blush);border-radius:14px;padding:16px 18px;font-size:.95rem}
+
+  /* crew */
+  .crew{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  .member{background:#fff;border:1px solid var(--gold-soft);border-radius:18px;padding:20px;text-align:center}
+  .avatar{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;
+    font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;background:linear-gradient(135deg,var(--rose),var(--gold))}
+  .member b{display:block}
+  .member small{color:var(--muted)}
+  .member .job{margin-top:6px;font-size:.85rem;color:var(--gold);font-weight:500}
+
+  footer{text-align:center;padding:50px 22px;color:var(--muted);font-size:.9rem}
+  footer .big{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--rose);font-style:italic}
+</style>
+</head>
+<body>
+
+<!--
+  ✏️  HOW TO EDIT THIS PAGE
+  All the party details live in the PARTY object near the bottom of this file
+  (search for "const PARTY"). Change the text there and everything updates.
+-->
+
+<nav><ul>
+  <li><a href="#itinerary">Itinerary</a></li>
+  <li><a href="#pack">Pack &amp; Dress</a></li>
+  <li><a href="#costs">Costs</a></li>
+  <li><a href="#crew">The Crew</a></li>
+</ul></nav>
+
+<header class="hero" id="top">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="tagline"></p>
+  <div class="meta">
+    <span class="pill" id="datesPill"></span>
+    <span class="pill" id="placePill"></span>
+  </div>
+  <div class="countdown" id="countdown"></div>
+</header>
+
+<section id="itinerary">
+  <div class="wrap">
+    <div class="sec-head"><h2>The Itinerary</h2><p>Times are approximate — vibes are not.</p><div class="divider"></div></div>
+    <div class="days" id="days"></div>
+  </div>
+</section>
+
+<section id="pack">
+  <div class="wrap">
+    <div class="sec-head"><h2>Pack &amp; Dress</h2><p>Tick things off as you pack (it saves on your phone).</p><div class="divider"></div></div>
+    <div class="two">
+      <div class="card"><h3>Packing List</h3><ul class="checklist" id="packing"></ul></div>
+      <div class="card"><h3>Dress Codes</h3><div id="dress"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="costs">
+  <div class="wrap">
+    <div class="sec-head"><h2>Costs</h2><p>Per person, bride excluded — she's on us.</p><div class="divider"></div></div>
+    <table>
+      <thead><tr><th>Item</th><th>Per person</th></tr></thead>
+      <tbody id="costRows"></tbody>
+      <tfoot><tr><td>Total</td><td id="costTotal"></td></tr></tfoot>
+    </table>
+    <div class="note" id="payNote"></div>
+  </div>
+</section>
+
+<section id="crew">
+  <div class="wrap">
+    <div class="sec-head"><h2>The Crew</h2><p>Who's who and who's in charge of what.</p><div class="divider"></div></div>
+    <div class="crew" id="crewGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="big" id="footerLine"></div>
+  <p>Questions? Message the group chat.</p>
+</footer>
+
+<script>
+/* =========================================================
+   ✏️  EDIT EVERYTHING HERE
+   ========================================================= */
+const PARTY = {
+  bride: "Bride-to-Be",                 // her first name
+  title: "The Last <em>Toast</em>",     // big heading (<em> = pink italic)
+  tagline: "One last weekend of sun, sparkle & questionable decisions.",
+  datesText: "Fri – Sun · Date TBD",
+  place: "City TBD",
+  start: "2027-03-05T16:00:00",         // countdown target (local time)
+
+  days: [
+    { name: "Friday", theme: "Arrival & Welcome", events: [
+      { time: "4:00 PM", what: "Check in & unpack", note: "Grab your room, put on your sash." },
+      { time: "6:30 PM", what: "Welcome cocktails", note: "Signature drink + gift for the bride." },
+      { time: "8:30 PM", what: "Dinner", note: "Reservation details in the group chat." }
+    ]},
+    { name: "Saturday", theme: "The Main Event", events: [
+      { time: "10:00 AM", what: "Brunch & mimosas", note: "Pajamas welcome." },
+      { time: "1:00 PM", what: "Afternoon activity", note: "Pool, spa or something adventurous." },
+      { time: "7:30 PM", what: "Dinner & games", note: "Bring your best bride trivia." },
+      { time: "10:00 PM", what: "Night out", note: "Dancing shoes required." }
+    ]},
+    { name: "Sunday", theme: "Recovery Mode", events: [
+      { time: "11:00 AM", what: "Recovery brunch", note: "Hydrate, reminisce, share photos." },
+      { time: "1:00 PM", what: "Check out & head home", note: "Hugs all around." }
+    ]}
+  ],
+
+  packing: [
+    "ID & a card that works", "Swimsuit + cover-up", "Outfits for each dress code",
+    "Comfortable shoes (and dancing shoes)", "Sunscreen & sunglasses", "Phone charger",
+    "Pajamas for brunch", "Small gift / card for the bride", "Hangover kit: electrolytes & snacks"
+  ],
+
+  dress: [
+    { night: "Friday", code: "All White Welcome", detail: "Everyone in white — except the bride, who wears her colour.", colors: ["#ffffff","#f3ece4"] },
+    { night: "Saturday", code: "Blush & Gold Glam", detail: "Dressy, sparkly, pink or gold.", colors: ["#e9b8bb","#c76b78","#b8914a"] },
+    { night: "Sunday", code: "Cosy Chic", detail: "Comfy matching sets, sunglasses on.", colors: ["#e8d3a6","#f7dfe0"] }
+  ],
+
+  costs: [
+    { item: "Accommodation (2 nights)", amount: 0 },
+    { item: "Shared dinner Friday", amount: 0 },
+    { item: "Saturday activity", amount: 0 },
+    { item: "Decorations & bride's share", amount: 0 }
+  ],
+  payNote: "💸 <b>How to pay:</b> send your share to the maid of honor by the date she shares in the group chat.",
+
+  crew: [
+    { name: "Maid of Honor", role: "Planner-in-chief", job: "Itinerary & bookings" },
+    { name: "Bridesmaid 1", role: "Bridesmaid", job: "Decorations" },
+    { name: "Bridesmaid 2", role: "Bridesmaid", job: "Games & playlist" },
+    { name: "Bridesmaid 3", role: "Bridesmaid", job: "Photos & memories" }
+  ]
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+$("eyebrow").textContent = PARTY.bride + "'s Bachelorette";
+$("title").innerHTML = PARTY.title;
+$("tagline").textContent = PARTY.tagline;
+$("datesPill").textContent = "📅 " + PARTY.datesText;
+$("placePill").textContent = "📍 " + PARTY.place;
+$("footerLine").textContent = "Here's to " + PARTY.bride + "!";
+
+$("days").innerHTML = PARTY.days.map(d => `
+  <div class="day"><h3>${d.name}</h3><div class="theme">${d.theme}</div>
+  ${d.events.map(e => `<div class="event"><time>${e.time}</time><div><strong>${e.what}</strong><small>${e.note||""}</small></div></div>`).join("")}
+  </div>`).join("");
+
+let packed = {};
+try { packed = JSON.parse(localStorage.getItem("bach-packed") || "{}"); } catch(e) {}
+$("packing").innerHTML = PARTY.packing.map((p,i) =>
+  `<li><label><input type="checkbox" data-i="${i}" ${packed[i]?"checked":""}><span>${p}</span></label></li>`).join("");
+$("packing").addEventListener("change", e => {
+  packed[e.target.dataset.i] = e.target.checked;
+  try { localStorage.setItem("bach-packed", JSON.stringify(packed)); } catch(err) {}
+});
+
+$("dress").innerHTML = PARTY.dress.map(d => `
+  <div class="dress"><b>${d.night}: ${d.code}</b><div>${d.detail}</div>
+  <div class="swatches">${d.colors.map(c => `<i style="background:${c}"></i>`).join("")}</div></div>`).join("");
+
+const fmt = n => n ? "$" + n.toLocaleString() : "TBD";
+$("costRows").innerHTML = PARTY.costs.map(c => `<tr><td>${c.item}</td><td>${fmt(c.amount)}</td></tr>`).join("");
+const total = PARTY.costs.reduce((s,c) => s + (c.amount||0), 0);
+$("costTotal").textContent = fmt(total);
+$("payNote").innerHTML = PARTY.payNote;
+
+$("crewGrid").innerHTML = PARTY.crew.map(m => `
+  <div class="member"><div class="avatar">${m.name.trim()[0]}</div><b>${m.name}</b><small>${m.role}</small><div class="job">${m.job}</div></div>`).join("");
+
+function tick(){
+  const diff = new Date(PARTY.start) - new Date();
+  if (diff <= 0) { $("countdown").innerHTML = '<div class="cd-done">It\'s party time! 🥂</div>'; return; }
+  const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+  $("countdown").innerHTML = [[d,"Days"],[h,"Hours"],[m,"Mins"],[s,"Secs"]]
+    .map(([v,l]) => `<div class="unit"><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+}
+tick(); setInterval(tick, 1000);
+
+// floating sparkles
+const hero = document.querySelector(".hero");
+for (let i = 0; i < 10; i++) {
+  const s = document.createElement("span");
+  s.className = "sparkle"; s.textContent = i % 2 ? "✦" : "✧";
+  s.style.left = Math.random()*95 + "%"; s.style.top = Math.random()*85 + "%";
+  s.style.fontSize = (12 + Math.random()*16) + "px"; s.style.animationDelay = (Math.random()*5) + "s";
+  hero.appendChild(s);
+}
+</script>
+</body>
+</html>
