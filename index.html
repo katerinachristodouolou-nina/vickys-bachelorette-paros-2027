@@ -357,7 +357,8 @@ const PARTY = {
     { name: "Olga",     role: "Bridesmaid",    tag: "" },
     { name: "Maria",    role: "Bridesmaid",    tag: "" },
     { name: "Agathi",   role: "Bridesmaid",    tag: "" },
-    { name: "Marita",   role: "Bridesmaid",    tag: "Our local guide" }
+    { name: "Marita",   role: "Bridesmaid",    tag: "Our local guide" },
+    { name: "Marilena", role: "Bridesmaid",    tag: "" }
   ]
 };
 /* ========================================================= */
@@ -469,7 +470,7 @@ $("payHandle").textContent = PARTY.payHandle;
 
 /* ---- page 3 ---- */
 $("crewName").textContent = PARTY.crewName;
-const tilts = [-4,3,-2,5,-3,2,-5,4,-1,3];
+const tilts = [-4,3,-2,5,-3,2,-5,4,-1,3,-3];
 $("crewGrid").innerHTML = PARTY.crew.map((m,i) => `
   <div class="polaroid" style="transform:rotate(${tilts[i%tilts.length]}deg)">
     <div class="role">${m.role}</div>
