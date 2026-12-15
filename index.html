@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Last Toast — Bachelorette Weekend</title>
+<title>Vicky's Bachelorette Weekend · Paros · est. 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -172,11 +172,11 @@
    ✏️  EDIT EVERYTHING HERE
    ========================================================= */
 const PARTY = {
-  bride: "Bride-to-Be",                 // her first name
-  title: "The Last <em>Toast</em>",     // big heading (<em> = pink italic)
-  tagline: "One last weekend of sun, sparkle & questionable decisions.",
-  datesText: "Fri – Sun · Date TBD",
-  place: "City TBD",
+  bride: "Vicky",                 // her first name
+  title: "Vicky's Bachelorette <em>Weekend</em>",     // big heading (<em> = pink italic)
+  tagline: "Sun, sea & sparkle in the Cyclades. Est. 2027.",
+  datesText: "2027 · Dates TBD",
+  place: "Paros, Greece",
   start: "2027-03-05T16:00:00",         // countdown target (local time)
 
   days: [
@@ -227,7 +227,7 @@ const PARTY = {
 /* ========================================================= */
 
 const $ = id => document.getElementById(id);
-$("eyebrow").textContent = PARTY.bride + "'s Bachelorette";
+$("eyebrow").textContent = "Paros · Est. 2027";
 $("title").innerHTML = PARTY.title;
 $("tagline").textContent = PARTY.tagline;
 $("datesPill").textContent = "📅 " + PARTY.datesText;
