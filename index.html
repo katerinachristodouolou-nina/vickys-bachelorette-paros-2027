@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#BCD6E4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --white:#FFFDF8; --sand:#E8D8C3; --sand-dry:#F1E6D6; --sand-wet:#D6C1A4;
@@ -23,7 +23,7 @@ img{display:block;max-width:100%}
 a{color:var(--red);text-underline-offset:3px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px dashed var(--red);outline-offset:3px}
-.hand{font-family:var(--hand);color:var(--red);font-weight:400;line-height:1}
+.hand{font-family:var(--hand);color:var(--red);font-weight:400;line-height:1;-webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;letter-spacing:-.015em;color:var(--drift)}
 h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;color:var(--drift)}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
@@ -60,9 +60,9 @@ h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;c
 @keyframes wetband{0%,10%{transform:translateY(-30px)}60%{transform:translateY(30px)}100%{transform:translateY(-30px)}}
 
 .beach-copy{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 22px 9svh}
-.beach-copy .kicker{font-size:clamp(3.4rem,13vw,6.6rem);transform:rotate(-4deg);margin-bottom:-.05em;text-shadow:0 1px 0 rgba(255,253,248,.6)}
+.beach-copy .kicker{font-size:clamp(3.6rem,13.5vw,7rem);transform:rotate(-4deg);margin-bottom:-.05em;-webkit-text-stroke:1.3px var(--red);text-shadow:0 1px 0 rgba(255,253,248,.7),0 0 18px rgba(255,253,248,.35)}
 .beach-copy .tilde{font-family:var(--serif);font-size:2rem;color:var(--drift-soft);line-height:1;margin:.15em 0 .25em}
-.beach-copy .welcome{font-family:var(--serif);font-size:clamp(1.08rem,2.9vw,1.4rem);line-height:1.55;max-width:34ch;color:var(--ink)}
+.beach-copy .welcome{font-family:'Lora',Georgia,serif;font-weight:400;font-size:clamp(1.05rem,2.8vw,1.32rem);line-height:1.65;max-width:34ch;color:var(--ink)}
 .title-lockup{margin-top:26px;display:flex;flex-direction:column;align-items:center}
 .title-lockup h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,2.6vw,1.25rem);letter-spacing:.32em;color:var(--drift)}
 .title-lockup p{font-family:var(--serif);font-style:italic;font-size:.98rem;color:var(--drift-soft)}
@@ -72,10 +72,9 @@ h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;c
 .tide .u{font-family:var(--hand);color:var(--red);font-size:1.4rem;margin-left:2px}
 .tide-note{margin-top:8px;font-size:.88rem;color:var(--drift)}
 
-.shell-btn{position:absolute;z-index:4;width:var(--s,74px);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 6px 6px rgba(110,75,51,.25))}
-.shell-btn:hover,.shell-btn:focus-visible{transform:rotate(var(--r,0deg)) scale(1.12) translateY(-4px)}
-.shell-btn::after{content:"";position:absolute;inset:-10px}
-.tap-hint{position:absolute;z-index:4;font-family:var(--hand);color:var(--red);font-size:1.5rem;transform:rotate(-8deg);pointer-events:none}
+.drawn{position:absolute;z-index:2;width:var(--s,80px);transform:rotate(var(--r,0deg));pointer-events:none}
+.drawn svg{width:100%;height:auto;overflow:visible}
+.drawn.white svg{filter:drop-shadow(0 2px 3px rgba(110,75,51,.35))}
 .pearls{position:absolute;z-index:2;pointer-events:none}
 
 /* ---------- welcome sections ---------- */
@@ -100,7 +99,7 @@ h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;c
 .post:hover{transform:rotate(0) translateY(-3px)}
 .post .hand{font-size:2.3rem}
 .post small{display:block;color:var(--drift-soft);font-size:.9rem}
-.post svg{flex:0 0 52px}
+.post .drawn-inline{flex:0 0 56px;display:block}.post .drawn-inline svg{width:100%;height:auto}
 
 /* ---------- trip: tickets ---------- */
 .trip-top{padding-top:110px}
@@ -353,8 +352,7 @@ footer small{color:var(--drift-soft)}
     </svg>
 
     <svg class="pearls" id="pearlStrand" aria-hidden="true"></svg>
-    <div id="shells"></div>
-    <div class="tap-hint" id="tapHint">tap a shell</div>
+    <div id="shells" aria-hidden="true"></div>
 
     <div class="beach-copy">
       <div class="kicker hand">Seashells and Wedding Bells</div>
@@ -387,11 +385,11 @@ footer small{color:var(--drift-soft)}
       <div class="sec-intro"><span class="hand">where to next</span><h2>Everything you need</h2><p>The plan, the villa, the money bits and the dress codes are on The Trip. Meet the girls on The Crew.</p></div>
       <div class="signposts">
         <a class="post" href="#trip" style="--r:-1.5deg">
-          <svg viewBox="0 0 100 92"><use href="#scallop"/></svg>
+          <span class="drawn-inline" data-shell="scallop" data-color="red"></span>
           <span><span class="hand">The Trip</span><small>Four days, one villa, three dinner themes</small></span>
         </a>
         <a class="post" href="#crew" style="--r:1.2deg">
-          <svg viewBox="0 0 100 100"><use href="#star"/></svg>
+          <span class="drawn-inline" data-shell="starfish" data-color="navy"></span>
           <span><span class="hand">The Crew</span><small>Eleven girls and their very official titles</small></span>
         </a>
       </div>
@@ -503,14 +501,6 @@ const PARTY = {
 
   bride: { name: "Vicky", photo: "images/vicky.jpg",
     note: "I feel so incredibly lucky to have each of you by my side during such a special time in my life! Thank you for all of your love, support, and for being part of this exciting journey with me. I truly couldn't imagine celebrating this chapter without you all. I am SO excited to spend an unforgettable bachelorette weekend together, make the best memories, and celebrate with my favorite girls! I love you all and can't wait!" },
-
-  // little notes hidden under the shells on the first page
-  shellNotes: [
-    { icon: "scallop", title: "Friday", text: "PJ's & Prosecco by the firepit. Wear your something blue." },
-    { icon: "star",    title: "Saturday", text: "Sequins, shimmer and feathers. Dancing Queens & Diamond Rings." },
-    { icon: "conch",   title: "Sunday", text: "Pottery in the morning, Antiparos for lunch, golden hour glam at night." },
-    { icon: "cowrie",  title: "Don't forget", text: "Villa share is due by 31 March. Pottery is paid straight away." }
-  ],
 
   days: [
     { tab: "Fri", num: "11", title: "Friday 11 June", items: [
@@ -639,19 +629,115 @@ document.querySelectorAll(".scene .wave-drift").forEach((g,i) => {
 $("wetPath").setAttribute("d", waveEdge(350, 14, .6).fill);
 $("seaPath").setAttribute("d", waveEdge(246, 9, 2.2).fill);
 
+
+/* ---------- hand-drawn shells (engraving style, generated) ---------- */
+const INK = { navy: "#1E4D96", red: "#A8232B", white: "#FFFDF8" };
+function rng(seed){ return () => (seed = (seed*16807) % 2147483647) / 2147483647; }
+const P = (x,y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+function shellSVG(type, colorName, seed = 3){
+  const c = INK[colorName], white = colorName === "white";
+  const line = white ? "#B89F82" : c, fill = white ? "#FFFDF8" : "none";
+  const R = rng(seed*977 + 13); let vb = "0 0 120 120", g = "";
+  const sw = (w) => `stroke="${line}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  if (type === "scallop"){
+    vb = "0 0 120 112"; const cx = 60, cy = 100, n = 15, a0 = Math.PI*1.13, a1 = Math.PI*1.87, Ro = 84;
+    let edge = "";
+    for (let i = 0; i <= n; i++){
+      const a = a0 + (a1-a0)*i/n, x = cx + Math.cos(a)*Ro, y = cy + Math.sin(a)*Ro;
+      if (!i){ edge = `M${P(cx,cy)} L${P(x,y)}`; continue; }
+      const am = a0 + (a1-a0)*(i-.5)/n; edge += ` Q${P(cx+Math.cos(am)*Ro*1.07, cy+Math.sin(am)*Ro*1.07)} ${P(x,y)}`;
+    }
+    g += `<path d="${edge} Z" fill="${fill}" ${sw(1.6).replace('fill="none" ','')}/>`;
+    for (let i = 1; i < n; i++){ const a = a0+(a1-a0)*i/n; g += `<path d="M${P(cx+Math.cos(a)*8,cy+Math.sin(a)*8)} L${P(cx+Math.cos(a)*Ro*.98,cy+Math.sin(a)*Ro*.98)}" ${sw(1.1)}/>`; }
+    for (let i = 0; i < n; i++){ // short hatching inside each rib
+      const am = a0+(a1-a0)*(i+.5)/n;
+      for (let k = 0; k < 5; k++){ const r = 26 + k*12 + R()*4, s2 = .035; 
+        g += `<path d="M${P(cx+Math.cos(am-s2)*r,cy+Math.sin(am-s2)*r)} L${P(cx+Math.cos(am+s2)*(r+2),cy+Math.sin(am+s2)*(r+2))}" ${sw(.7)} opacity=".8"/>`; }
+    }
+    g += `<path d="M${P(cx-22,cy-4)} L${P(cx-6,cy-8)} L${P(cx-4,cy+6)} L${P(cx-18,cy+8)} Z M${P(cx+22,cy-4)} L${P(cx+6,cy-8)} L${P(cx+4,cy+6)} L${P(cx+18,cy+8)} Z" fill="${fill}" ${sw(1.3).replace('fill="none" ','')}/>`;
+    g += `<path d="M${P(cx-17,cy-3)} l2 8 M${P(cx-12,cy-5)} l2 9 M${P(cx+17,cy-3)} l-2 8 M${P(cx+12,cy-5)} l-2 9" ${sw(.7)}/>`;
+  }
+  else if (type === "nautilus"){
+    const cx = 60, cy = 62, b = .19, a = 3.1, T = Math.PI*5.2; let d = "";
+    for (let t = 0; t <= T; t += .08){ const r = a*Math.exp(b*t); d += (t ? " L" : "M") + P(cx+Math.cos(t)*r, cy+Math.sin(t)*r); }
+    const rEnd = a*Math.exp(b*T);
+    g += `<path d="${d} L${P(cx+Math.cos(T-2*Math.PI)*a*Math.exp(b*(T-2*Math.PI)), cy+Math.sin(T-2*Math.PI)*a*Math.exp(b*(T-2*Math.PI)))}" fill="${fill}" ${sw(1.6).replace('fill="none" ','')}/>`;
+    for (let t = Math.PI*1.3; t < T; t += .2 + t*.006){ // chamber ribs, slightly curved
+      const r1 = a*Math.exp(b*t), r0 = a*Math.exp(b*(t-2*Math.PI)), mid = (r0+r1)/2, bend = .12;
+      g += `<path d="M${P(cx+Math.cos(t-2*Math.PI)*r0, cy+Math.sin(t-2*Math.PI)*r0)} Q${P(cx+Math.cos(t-bend)*mid, cy+Math.sin(t-bend)*mid)} ${P(cx+Math.cos(t)*r1, cy+Math.sin(t)*r1)}" ${sw(t > T-2 ? 1.2 : .9)}/>`;
+    }
+    g += `<circle cx="${cx}" cy="${cy}" r="2.6" fill="${line}"/>`;
+  }
+  else if (type === "auger"){
+    vb = "0 0 70 170"; let y = 160, w = 26, x = 35;
+    g += `<path d="M${P(x-6,y+4)} Q${P(x,y+12)} ${P(x+8,y+2)}" ${sw(1.4)}/>`;
+    for (let k = 0; k < 11; k++){
+      const h = w*1.05, yt = y - h;
+      g += `<path d="M${P(x-w,y-h*.25)} Q${P(x-w*1.05,yt+h*.15)} ${P(x-w*.55,yt)} L${P(x+w*.55,yt+h*.12)} Q${P(x+w*1.05,yt+h*.35)} ${P(x+w,y)} Q${P(x,y+h*.18)} ${P(x-w,y-h*.25)} Z" fill="${fill}" ${sw(1.4).replace('fill="none" ','')}/>`;
+      for (let j = 1; j < 4; j++){ const yy = y - h*j/4; g += `<path d="M${P(x-w*.9,yy-h*.1)} Q${P(x,yy+h*.08)} ${P(x+w*.9,yy+h*.05)}" ${sw(.7)} opacity=".75"/>`; }
+      y = yt + h*.1; w *= .8;
+    }
+    g += `<path d="M${P(x-w*.6,y)} L${P(x,y-10)} L${P(x+w*.6,y)}" ${sw(1.2)}/>`;
+  }
+  else if (type === "starfish"){
+    const cx = 60, cy = 62, Ro = 54, Ri = 17; let d = "";
+    const pt = (i,r) => { const a = -Math.PI/2 + i*Math.PI/5 + (R()-.5)*.06; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; };
+    const pts = []; for (let i = 0; i < 10; i++) pts.push(pt(i, i%2 ? Ri : Ro*(.92+R()*.1)));
+    d = `M${P(...pts[0])}`;
+    for (let i = 1; i <= 10; i++){ const p0 = pts[(i-1)%10], p1 = pts[i%10]; const mx = (p0[0]+p1[0])/2, my = (p0[1]+p1[1])/2; const k = i%2 ? .9 : 1.1; d += ` Q${P(cx+(mx-cx)*k, cy+(my-cy)*k)} ${P(...p1)}`; }
+    g += `<path d="${d} Z" fill="${fill}" ${sw(1.5).replace('fill="none" ','')}/>`;
+    for (let i = 0; i < 10; i += 2){ const [tx,ty] = pts[i];
+      g += `<path d="M${P(cx,cy)} L${P(cx+(tx-cx)*.86, cy+(ty-cy)*.86)}" ${sw(.9)}/>`;
+      for (let k = 0; k < 14; k++){ const t = .15 + k*.05, side = k%2 ? 1 : -1, nx = -(ty-cy), ny = (tx-cx), L = Math.hypot(nx,ny);
+        const off = (1-t)*7*side; g += `<circle cx="${(cx+(tx-cx)*t + nx/L*off).toFixed(1)}" cy="${(cy+(ty-cy)*t + ny/L*off).toFixed(1)}" r="${(1.1 - t*.6).toFixed(2)}" fill="${line}"/>`; }
+    }
+  }
+  else if (type === "conch"){
+    vb = "0 0 110 140";
+    g += `<path d="M58 10 L52 18 L60 22 L50 30 L62 34 L46 44 C30 56 24 78 30 100 C36 118 52 132 62 134 C66 122 76 108 84 92 C92 74 90 52 78 40 L70 32 L74 26 L66 20 Z" fill="${fill}" ${sw(1.6).replace('fill="none" ','')}/>`;
+    g += `<path d="M62 134 C70 112 72 84 66 60 C62 48 56 42 46 44" ${sw(1.2)}/>`;
+    g += `<path d="M84 92 C94 86 100 74 96 62 C92 56 86 54 80 46" fill="${fill}" ${sw(1.3).replace('fill="none" ','')}/>`;
+    for (let k = 0; k < 9; k++){ const y = 52 + k*8; g += `<path d="M${34+k*.6} ${y} Q${48} ${y-3} ${60+k*.3} ${y+2}" ${sw(.7)} opacity=".8"/>`; }
+    for (let k = 0; k < 7; k++){ const y = 58 + k*6; g += `<path d="M${84-k*.4} ${y} l8 -3" ${sw(.7)}/>`; }
+    g += `<path d="M52 18 l6 2 M50 30 l8 1 M46 44 l10 -2" ${sw(.8)}/>`;
+  }
+  else if (type === "sanddollar"){
+    const cx = 60, cy = 60;
+    g += `<circle cx="${cx}" cy="${cy}" r="46" fill="${fill}" ${sw(1.6).replace('fill="none" ','')}/>`;
+    for (let i = 0; i < 5; i++){ const a = -90 + i*72;
+      g += `<g transform="rotate(${a} ${cx} ${cy})"><path d="M${cx} ${cy-6} C${cx+9} ${cy-16} ${cx+9} ${cy-30} ${cx} ${cy-34} C${cx-9} ${cy-30} ${cx-9} ${cy-16} ${cx} ${cy-6} Z" ${sw(1.1)}/>` +
+           Array.from({length:6},(_,k)=>`<circle cx="${cx-4.5}" cy="${cy-11-k*3.8}" r=".9" fill="${line}"/><circle cx="${cx+4.5}" cy="${cy-11-k*3.8}" r=".9" fill="${line}"/>`).join("") + `</g>`; }
+    for (let i = 0; i < 40; i++){ const a = R()*Math.PI*2, r = 38 + R()*5; g += `<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" r=".7" fill="${line}" opacity=".7"/>`; }
+    g += `<circle cx="${cx}" cy="${cy}" r="2.4" fill="${line}"/>`;
+  }
+  else if (type === "coral"){
+    vb = "0 0 120 140";
+    const branch = (x,y,a,len,w,depth) => {
+      if (depth === 0 || len < 6) return;
+      const x2 = x + Math.cos(a)*len, y2 = y + Math.sin(a)*len, bx = x + Math.cos(a+(R()-.5)*.4)*len*.5, by = y + Math.sin(a+(R()-.5)*.4)*len*.5;
+      g += `<path d="M${P(x,y)} Q${P(bx,by)} ${P(x2,y2)}" stroke="${line}" stroke-width="${w.toFixed(1)}" fill="none" stroke-linecap="round"/>`;
+      branch(x2,y2,a-.35-R()*.25,len*.74,w*.72,depth-1);
+      if (R() > .2) branch(x2,y2,a+.3+R()*.25,len*.7,w*.72,depth-1);
+    };
+    branch(60,138,-Math.PI/2,34,5,6);
+  }
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><g filter="url(#wobble)">${g}</g></svg>`;
+}
+document.querySelectorAll(".drawn-inline").forEach((el,i) => el.innerHTML = shellSVG(el.dataset.shell, el.dataset.color, i+5));
+
 function placeBeachThings(){
   const hero = document.querySelector(".beach"), W = hero.clientWidth, H = hero.clientHeight, mobile = W < 640;
-  // shells: [left %, top %, size px, rotation]
-  const spots = mobile
-    ? [[3,33,58,-18],[80,32,54,22],[-3,49,50,12],[86,50,46,-14]]
-    : [[8,44,92,-18],[84,40,86,24],[12,82,80,10],[86,78,70,-12]];
-  $("shells").innerHTML = PARTY.shellNotes.map((n,i) => {
-    const [x,y,sz,r] = spots[i], vb = {scallop:"0 0 100 92",conch:"0 0 100 100",star:"0 0 100 100",cowrie:"0 0 100 70"}[n.icon];
-    return `<button class="shell-btn" data-i="${i}" style="left:${x}%;top:${y}%;--s:${sz}px;--r:${r}deg" aria-label="Open note: ${esc(n.title)}"><svg viewBox="${vb}"><use href="#${n.icon}"/></svg></button>`;
-  }).join("");
-  const hint = $("tapHint");
-  if (mobile){ hint.style.left = "4%"; hint.style.top = `calc(33% + 66px)`; hint.style.fontSize = "1.25rem"; }
-  else { hint.style.left = "7%"; hint.style.top = `calc(44% + 104px)`; hint.style.fontSize = ""; }
+  // drawn shells around the edges of the sand: [type, colour, left %, top %, width px, rotation]
+  const layout = mobile ? [
+    ["scallop","red", -4,38,70,-20], ["starfish","navy",80,35,62,14], ["auger","white",89,69,30,28],
+    ["nautilus","navy",-6,69,58,0], ["conch","white",84,90,58,-30], ["sanddollar","red",2,92,56,0]
+  ] : [
+    ["scallop","red", 5,40,104,-16], ["auger","navy",15,57,48,-24], ["nautilus","navy",4,76,96,10],
+    ["coral","red",17,84,66,8], ["starfish","navy",84,36,96,18], ["conch","white",90,54,74,-28],
+    ["sanddollar","white",80,74,76,0], ["scallop","navy",90,86,72,22], ["auger","red",76,90,40,64]
+  ];
+  $("shells").innerHTML = layout.map(([t,c,x,y,w,r],i) =>
+    `<div class="drawn ${c}" style="left:${x}%;top:${y}%;--s:${w}px;--r:${r}deg">${shellSVG(t,c,i+1)}</div>`).join("");
   // pearl strand
   const svg = $("pearlStrand"); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.style.left = 0; svg.style.top = 0;
   const pts = [];
@@ -664,11 +750,6 @@ function placeBeachThings(){
   svg.innerHTML = `<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="rgba(110,75,51,.25)" stroke-width="1"/>` +
     pts.map(([x,y],i) => `<circle cx="${x.toFixed(1)}" cy="${(y+1.5).toFixed(1)}" r="${r}" fill="rgba(110,75,51,.18)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r - (i%5===0?0:.6)).toFixed(1)}" fill="url(#pearl)"/>`).join("");
 }
-document.addEventListener("click", e => {
-  const b = e.target.closest(".shell-btn"); if (!b) return;
-  const n = PARTY.shellNotes[+b.dataset.i]; $("tapHint").style.display = "none";
-  openDialog(`<div class="shell-note"><span class="hand">${esc(n.title)}</span><p>${esc(n.text)}</p></div>`);
-});
 
 /* ---------- welcome content ---------- */
 $("welcomeText").textContent = PARTY.welcome;
