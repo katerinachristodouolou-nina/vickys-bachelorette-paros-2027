@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#2E5A80">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=Alex+Brush&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --white:#FFFDF8; --sand:#E8D8C3; --sand-dry:#F1E6D6; --sand-wet:#D6C1A4;
   --drift:#6E4B33; --drift-soft:#9A7A60; --haze:#BCD6E4; --sea:#5E8FA8; --sea-deep:#3F6E88;
   --red:#C8262F; --ink:#3B2A1E;
-  --serif:'Bodoni Moda',Didot,Georgia,serif; --hand:'Mrs Saint Delafield',cursive; --sans:'Instrument Sans',system-ui,sans-serif;
+  --serif:'Bodoni Moda',Didot,Georgia,serif; --hand:'Alex Brush',cursive; --sans:'Instrument Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -23,7 +23,7 @@ img{display:block;max-width:100%}
 a{color:var(--red);text-underline-offset:3px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px dashed var(--red);outline-offset:3px}
-.hand{font-family:var(--hand);color:var(--red);font-weight:400;line-height:1;-webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
+.hand{font-family:var(--hand);color:var(--red);font-weight:400;line-height:1.05}
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;letter-spacing:-.015em;color:var(--drift)}
 h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;color:var(--drift)}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
@@ -50,15 +50,49 @@ h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;c
   background:radial-gradient(ellipse at 50% 25%,#5d8db0 0%,#2e5a80 45%,#1b3a5a 100%)}
 #sea{position:absolute;inset:0;width:100%;height:100%;display:block}
 .beach-copy{position:relative;z-index:3;min-height:100svh;display:grid;place-items:center;padding:96px 18px 64px}
-.card-wrap{position:relative;width:min(600px,100%)}
+.card-wrap{position:relative;width:min(600px,100%);min-width:0}
+/* the sealed invitation */
+.inv{position:relative;z-index:1;width:100%;aspect-ratio:1.3;perspective:1400px;transition:opacity .6s ease,transform .6s ease}
+.inv-back{position:absolute;inset:0;background:#EFE4D3;border-radius:4px;box-shadow:0 34px 70px -24px rgba(8,26,46,.65)}
+.inv-letter{position:absolute;left:6%;right:6%;top:7%;height:82%;background:#FFFDF8;border-radius:2px;z-index:2;transition:transform .8s cubic-bezier(.3,.9,.3,1) .45s;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:7%}
+.inv-letter .hand{font-size:clamp(1.6rem,5vw,2.4rem)}
+.inv-front{position:absolute;inset:0;z-index:3;background:#F6EEE2;border-radius:0 0 4px 4px;clip-path:polygon(0 0,50% 47%,100% 0,100% 100%,0 100%);
+  background-image:linear-gradient(to top right,rgba(110,75,51,.07) 50%,transparent 50%),linear-gradient(to top left,rgba(110,75,51,.07) 50%,transparent 50%);
+  background-size:50% 100%;background-position:left,right;background-repeat:no-repeat}
+.inv-text{position:absolute;left:0;right:0;top:63%;text-align:center}
+.inv-text .invited{display:block;font-size:clamp(2.9rem,10.5vw,4.8rem);line-height:1}
+.inv-text .when{display:block;font-size:clamp(1.6rem,5.4vw,2.3rem);margin-top:.15em}
+.inv-flap{position:absolute;left:0;right:0;top:0;height:49%;z-index:4;background:#F2E8DA;clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s linear .35s;filter:drop-shadow(0 4px 3px rgba(110,75,51,.12))}
+.inv-flap::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#F6EEE2,#EADBC6)}
+.wax{position:absolute;left:50%;top:47%;z-index:5;width:clamp(78px,17vw,100px);aspect-ratio:1;transform:translate(-50%,-50%);cursor:pointer;
+  border-radius:47% 53% 49% 51%/52% 46% 54% 48%;background:radial-gradient(circle at 36% 30%,#E5484F 0%,#C1222B 45%,#8E141B 100%);
+  box-shadow:0 3px 0 #7d1118,0 10px 18px rgba(60,10,10,.35),inset 0 0 0 6px rgba(0,0,0,.08);display:grid;place-items:center;transition:transform .3s,opacity .4s;animation:sealGlow 2.6s ease-in-out infinite}
+.wax::before{content:"";position:absolute;inset:14%;border-radius:50%;border:1.5px solid rgba(255,214,206,.45)}
+.wax span{font-family:var(--hand);color:#F9D9D3;font-size:clamp(2.2rem,6vw,2.8rem);line-height:1;transform:translateY(2px);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.wax:hover{transform:translate(-50%,-50%) scale(1.06)}
+@keyframes sealGlow{0%,100%{box-shadow:0 3px 0 #7d1118,0 10px 18px rgba(60,10,10,.35),0 0 0 0 rgba(255,253,248,.0)}50%{box-shadow:0 3px 0 #7d1118,0 10px 18px rgba(60,10,10,.35),0 0 0 12px rgba(255,253,248,.18)}}
+.inv-hint{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;color:#FFFDF8;font-size:.95rem;text-shadow:0 1px 8px rgba(8,26,46,.5);transition:opacity .3s}
+.opening .wax{animation:none;transform:translate(-50%,-50%) scale(.6) rotate(-20deg);opacity:0}
+.opening .inv-flap{transform:rotateX(180deg);z-index:1}
+.opening .inv-letter{transform:translateY(-38%)}
+.opening .inv-hint{opacity:0}
+.inv.gone{opacity:0;transform:translateY(30px) scale(.96);pointer-events:none}
+.card-wrap .card{display:none}
+.card-wrap.open .inv{display:none}
+.card-wrap.open .card{display:block;animation:cardIn .7s cubic-bezier(.25,1.2,.4,1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+.reseal{display:inline-block;margin-top:16px;font-size:.85rem;color:var(--drift-soft);text-decoration:underline;text-underline-offset:3px}
+
 .card{position:relative;z-index:1;text-align:center;padding:50px 40px 42px;border-radius:3px;
   background:rgba(255,253,248,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 34px 70px -24px rgba(8,26,46,.65)}
 .card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(200,38,47,.32);border-radius:2px;pointer-events:none}
-.beach-copy .kicker{font-size:clamp(3.1rem,11.5vw,5.6rem);transform:rotate(-4deg);margin:0 -10px -.02em;-webkit-text-stroke:1.3px var(--red)}
+.beach-copy .kicker{font-size:clamp(2.7rem,10vw,4.6rem);line-height:1.05;margin:0 -10px .02em}
 .beach-copy .tilde{font-family:var(--serif);font-size:2rem;color:var(--drift-soft);line-height:1;margin:.1em 0 .25em}
 .beach-copy .welcome{font-family:'Lora',Georgia,serif;font-weight:400;font-size:clamp(1.02rem,2.7vw,1.25rem);line-height:1.65;max-width:34ch;margin:0 auto;color:var(--ink)}
-@media(max-width:560px){.card{padding:40px 22px 34px}.beach-copy{padding:84px 14px 56px}}
+@media(max-width:560px){.card{padding:40px 20px 34px}.beach-copy{padding:84px 14px 56px}.inv{aspect-ratio:1.05}.inv-text{top:64%}.tide{gap:7px;padding:10px 12px 8px}.tide .n{font-size:1.5rem}.tide .u{font-size:1.05rem}}
 .nav:not(.solid) .logo,.nav:not(.solid) ul a{color:#FFFDF8;text-shadow:0 1px 8px rgba(10,30,50,.35)}
 .title-lockup{margin-top:24px;display:flex;flex-direction:column;align-items:center}
 .title-lockup h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,2.6vw,1.25rem);letter-spacing:.32em;color:var(--drift)}
@@ -72,7 +106,6 @@ h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;c
 .drawn{position:absolute;z-index:2;filter:drop-shadow(0 3px 4px rgba(8,26,46,.25));width:var(--s,80px);transform:rotate(var(--r,0deg));pointer-events:none}
 .drawn svg{width:100%;height:auto;overflow:visible}
 .drawn.white svg{filter:drop-shadow(0 2px 4px rgba(8,26,46,.45))}
-.pearls{position:absolute;pointer-events:none;overflow:visible}
 
 /* ---------- welcome sections ---------- */
 .edge{display:block;width:100%;height:40px}
@@ -90,6 +123,13 @@ h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;c
 .seal span{font-family:var(--hand);color:#F7D9D4;font-size:2rem;transform:translateY(3px)}
 .env-label{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--hand);color:var(--red);font-size:1.7rem;z-index:2}
 
+.note-teaser{display:grid;gap:26px;grid-template-columns:1fr;align-items:center;max-width:720px;margin:0 auto}
+@media(min-width:640px){.note-teaser{grid-template-columns:220px 1fr}}
+.nt-photo{position:relative;background:#fff;padding:10px 10px 34px;box-shadow:0 14px 28px -12px rgba(59,42,30,.45);transform:rotate(-3deg);width:min(220px,70vw);margin:0 auto}
+.nt-photo img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;width:100%}
+.nt-photo .tape{position:absolute;top:-11px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(188,214,228,.8);transform:rotate(4deg)}
+.nt-paper{background:#fff repeating-linear-gradient(transparent 0 31px,rgba(188,214,228,.55) 31px 32px);padding:24px 26px;border-radius:2px;box-shadow:0 10px 24px -14px rgba(59,42,30,.4)}
+.nt-paper p{font-family:'Lora',Georgia,serif;font-size:1.05rem;line-height:2rem;color:var(--ink);margin-bottom:14px}
 .signposts{display:grid;gap:22px;grid-template-columns:1fr;max-width:760px;margin:0 auto}
 @media(min-width:640px){.signposts{grid-template-columns:1fr 1fr}}
 .post{position:relative;display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--white);padding:20px 22px;border:1px solid var(--sand);border-radius:4px;transform:rotate(var(--r));transition:transform .3s}
@@ -343,7 +383,15 @@ footer small{color:var(--drift-soft)}
     <div class="beach-copy">
       <div class="card-wrap">
         <div id="shells" aria-hidden="true"></div>
-        <div class="card">
+        <div class="inv" id="inv">
+          <div class="inv-back"></div>
+          <div class="inv-letter"><span class="hand">Seashells and Wedding Bells</span></div>
+          <div class="inv-front"><div class="inv-text"><span class="hand invited">you're invited</span><span class="hand when">June 2027</span></div></div>
+          <div class="inv-flap"></div>
+          <button class="wax" id="wax" aria-label="Break the seal to open your invitation"><span>V</span></button>
+          <p class="inv-hint">tap the seal to open</p>
+        </div>
+        <div class="card" id="inviteCard">
           <div class="kicker hand">Seashells and<br>Wedding Bells</div>
           <div class="tilde">~</div>
           <p class="welcome" id="welcomeText"></p>
@@ -353,8 +401,8 @@ footer small{color:var(--drift-soft)}
           </div>
           <div class="tide" id="countdown" role="timer" aria-live="off"></div>
           <div class="tide-note" id="tideNote"></div>
+          <button class="reseal" id="reseal">seal it again</button>
         </div>
-        <svg class="pearls" id="pearlStrand" aria-hidden="true"></svg>
       </div>
     </div>
   </section>
@@ -364,11 +412,13 @@ footer small{color:var(--drift-soft)}
   <section class="sec">
     <div class="wrap">
       <div class="sec-intro"><span class="hand">from the bride</span><h2>A little note for you</h2></div>
-      <button class="envelope" id="openNote" aria-haspopup="dialog" aria-label="Open Vicky's note">
-        <span class="env-body"></span><span class="env-flap"></span>
-        <span class="seal"><span>V</span></span>
-        <span class="env-label">open me</span>
-      </button>
+      <div class="note-teaser">
+        <div class="nt-photo"><span class="tape"></span><img src="images/vicky.jpg" alt="Vicky" loading="lazy"></div>
+        <div class="nt-paper">
+          <p id="noteTeaser"></p>
+          <button class="btn red" id="openNote" aria-haspopup="dialog">Read Vicky's note</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -690,12 +740,13 @@ void main(){
 })();
 
 /* ---------- hand-drawn shells (engraving style, generated) ---------- */
-const INK = { navy: "#1E4D96", red: "#A8232B", white: "#FFFDF8" };
+const INK = { navy: "#1E4D96", red: "#A8232B", white: "#FFFDF8", pencil: "#6F6760" };
 function rng(seed){ return () => (seed = (seed*16807) % 2147483647) / 2147483647; }
 const P = (x,y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
 function shellSVG(type, colorName, seed = 3){
   const c = INK[colorName], white = colorName === "white";
-  const line = white ? "#B89F82" : c, fill = white ? "#FFFDF8" : "none";
+  const pencil = colorName === "pencil";
+  const line = white ? "#B89F82" : c, fill = white ? "#FFFDF8" : pencil ? "rgba(255,253,248,.6)" : "none";
   const R = rng(seed*977 + 13); let vb = "0 0 120 120", g = "";
   const sw = (w) => `stroke="${line}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
   if (type === "scallop"){
@@ -782,30 +833,113 @@ function shellSVG(type, colorName, seed = 3){
   }
   return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><g filter="url(#wobble)">${g}</g></svg>`;
 }
+
+/* painted shells (solid colour, soft watercolour feel) and pencil sketches (see-through) */
+let paintId = 0;
+function paintedShell(type){
+  const id = "pg" + (paintId++), R = rng(paintId*311 + 7);
+  let vb = "0 0 120 112", defs = "", g = "";
+  const P2 = (x,y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  if (type === "pinkScallop" || type === "irisScallop"){
+    const pal = type === "pinkScallop"
+      ? { stripes:["#F6B9C4","#EE97A8"], line:"#C8667C", ear:"#E27F95", hi:"#FFE6EA" }
+      : { stripes:["#CCDCF1","#E6CCEE","#C2E4E2","#F2E7F5"], line:"#8E9DC6", ear:"#AFBDE0", hi:"#FFFFFF" };
+    const cx = 60, cy = 98, n = 14, a0 = Math.PI*1.14, a1 = Math.PI*1.86, Ro = 82;
+    defs = `<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>`;
+    const edgePt = (a, k=1) => [cx+Math.cos(a)*Ro*k, cy+Math.sin(a)*Ro*k];
+    for (let i = 0; i < n; i++){
+      const aA = a0+(a1-a0)*i/n, aB = a0+(a1-a0)*(i+1)/n, am = (aA+aB)/2;
+      const [x1,y1] = edgePt(aA), [x2,y2] = edgePt(aB), [mx,my] = edgePt(am,1.07);
+      g += `<path d="M${P2(cx,cy)} L${P2(x1,y1)} Q${P2(mx,my)} ${P2(x2,y2)} Z" fill="${pal.stripes[i % pal.stripes.length]}"/>`;
+      const [hx,hy] = edgePt(am,.93); g += `<path d="M${P2(cx+Math.cos(am)*14,cy+Math.sin(am)*14)} L${P2(hx,hy)}" stroke="${pal.hi}" stroke-width="1.4" opacity=".55" stroke-linecap="round"/>`;
+    }
+    let edge = ""; for (let i = 0; i <= n; i++){ const a = a0+(a1-a0)*i/n, [x,y] = edgePt(a); if (!i){ edge = `M${P2(cx,cy)} L${P2(x,y)}`; continue; } const am = a0+(a1-a0)*(i-.5)/n, [mx,my] = edgePt(am,1.07); edge += ` Q${P2(mx,my)} ${P2(x,y)}`; }
+    g += `<path d="${edge} Z" fill="url(#${id})" stroke="${pal.line}" stroke-width="1.3" stroke-linejoin="round"/>`;
+    for (let i = 1; i < n; i++){ const a = a0+(a1-a0)*i/n, [x,y] = edgePt(a,.98); g += `<path d="M${P2(cx,cy)} L${P2(x,y)}" stroke="${pal.line}" stroke-width=".7" opacity=".55"/>`; }
+    g += `<path d="M${P2(cx-24,cy-4)} L${P2(cx-6,cy-9)} L${P2(cx-4,cy+7)} L${P2(cx-20,cy+9)} Z M${P2(cx+24,cy-4)} L${P2(cx+6,cy-9)} L${P2(cx+4,cy+7)} L${P2(cx+20,cy+9)} Z" fill="${pal.ear}" stroke="${pal.line}" stroke-width="1.1" stroke-linejoin="round"/>`;
+  }
+  else if (type === "sunburst"){
+    vb = "0 0 120 120"; const cx = 60, cy = 60, N = 11;
+    defs = `<radialGradient id="${id}" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#FBE1CF"/><stop offset=".6" stop-color="#F4B79C"/><stop offset="1" stop-color="#EC9A7F"/></radialGradient>`;
+    let d = "";
+    for (let i = 0; i < N; i++){
+      const a = i/N*Math.PI*2, b = (i+.5)/N*Math.PI*2, c2 = (i+1)/N*Math.PI*2;
+      const tip = 52 + R()*6, val = 30;
+      const p0 = [cx+Math.cos(a)*val, cy+Math.sin(a)*val], pt = [cx+Math.cos(b+.12)*tip, cy+Math.sin(b+.12)*tip], p1 = [cx+Math.cos(c2)*val, cy+Math.sin(c2)*val];
+      d += (i ? " " : `M${P2(...p0)} `) + `Q${P2(cx+Math.cos(b-.1)*40, cy+Math.sin(b-.1)*40)} ${P2(...pt)} Q${P2(cx+Math.cos(b+.3)*36, cy+Math.sin(b+.3)*36)} ${P2(...p1)}`;
+    }
+    g += `<path d="${d} Z" fill="url(#${id})" stroke="#D07C64" stroke-width="1.2" stroke-linejoin="round"/>`;
+    let sp = ""; for (let t = 0; t < Math.PI*5; t += .1){ const r = 2 + t*1.75; sp += (t ? " L" : "M") + P2(cx+Math.cos(t)*r, cy+Math.sin(t)*r); }
+    g += `<path d="${sp}" fill="none" stroke="#C9705A" stroke-width="1" opacity=".8"/>`;
+    for (let i = 0; i < 40; i++){ const a = R()*Math.PI*2, r = 10 + R()*20; g += `<path d="M${P2(cx+Math.cos(a)*r,cy+Math.sin(a)*r)} l${(Math.cos(a)*3).toFixed(1)} ${(Math.sin(a)*3).toFixed(1)}" stroke="#C9705A" stroke-width=".6" opacity=".6"/>`; }
+  }
+  else if (type === "giantClam"){
+    vb = "0 0 130 100"; defs = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9D0D7"/><stop offset="1" stop-color="#E99AAA"/></linearGradient>`;
+    let top = "M8 70"; for (let x = 8; x <= 122; x += 2){ top += ` L${x} ${(30 + Math.sin((x-8)/114*Math.PI*5)*9 - Math.sin((x-8)/114*Math.PI)*16).toFixed(1)}`; }
+    g += `<path d="${top} L122 70 Q65 98 8 70 Z" fill="url(#${id})" stroke="#C86F82" stroke-width="1.2" stroke-linejoin="round"/>`;
+    for (let k = 0; k < 5; k++){ const x = 18 + k*23.5; g += `<path d="M${x} ${34 - (k%2?0:8)} Q${x+2} 60 ${65 + (x-65)*.4} 86" fill="none" stroke="#C86F82" stroke-width=".9" opacity=".7"/>`; }
+    for (let k = 0; k < 4; k++){ g += `<path d="M14 ${52+k*6} Q65 ${74+k*6} 116 ${52+k*6}" fill="none" stroke="#fff" stroke-width="1" opacity=".35"/>`; }
+  }
+  else if (type === "clam"){
+    vb = "0 0 120 100"; defs = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E9DC"/><stop offset="1" stop-color="#D9C6AE"/></linearGradient>`;
+    g += `<path d="M12 64 C14 30 40 12 62 12 C86 12 108 30 108 60 C108 80 84 92 60 92 C34 92 12 82 12 64 Z" fill="url(#${id})" stroke="#9C866C" stroke-width="1.2"/>`;
+    for (let k = 1; k < 7; k++){ const s = 1 - k*.12; g += `<path d="M${60-48*s} ${66 - 4*k} C${60-46*s} ${66-40*s} ${60+46*s} ${66-40*s} ${60+48*s} ${66 - 4*k}" fill="none" stroke="#9C866C" stroke-width=".8" opacity=".7"/>`; }
+  }
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs><g filter="url(#wobble)">${g}</g></svg>`;
+}
+function sketchShell(type){
+  const L = `stroke="#6F6760" fill="none" stroke-linecap="round" stroke-linejoin="round"`, F = `fill="rgba(255,253,248,.6)"`;
+  let vb = "0 0 120 120", g = "";
+  if (type === "pearlClam"){
+    vb = "0 0 120 110";
+    g += `<path d="M10 74 Q60 104 110 74 Q104 92 60 96 Q16 92 10 74 Z" ${F} ${L} stroke-width="1.2"/>`;
+    for (let k = 0; k < 9; k++){ const x = 20 + k*10; g += `<path d="M${x} ${80 + Math.abs(4-k)*.8} Q${60 + (x-60)*.6} 90 ${60+(x-60)*.3} 95" ${L} stroke-width=".7" opacity=".8"/>`; }
+    // open top shell
+    let edge = "M14 70"; for (let i = 0; i <= 12; i++){ const a = Math.PI*(1.05 + .9*i/12), x = 60 + Math.cos(a)*48, y = 70 + Math.sin(a)*56; edge += ` Q${(60+Math.cos(a-.04)*52).toFixed(1)} ${(70+Math.sin(a-.04)*61).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; }
+    g += `<path d="${edge} Z" ${F} ${L} stroke-width="1.2"/>`;
+    for (let i = 1; i < 12; i++){ const a = Math.PI*(1.05 + .9*i/12); g += `<path d="M60 70 L${(60+Math.cos(a)*46).toFixed(1)} ${(70+Math.sin(a)*54).toFixed(1)}" ${L} stroke-width=".7" opacity=".8"/>`; }
+    g += `<circle cx="60" cy="78" r="11" fill="url(#pearl)" stroke="#8C8279" stroke-width=".8"/><circle cx="56" cy="74" r="3" fill="#fff" opacity=".9"/>`;
+  }
+  else if (type === "murex"){
+    vb = "0 0 80 160";
+    g += `<path d="M40 8 C50 20 54 34 52 54 C50 80 46 104 42 152 C38 104 30 80 28 54 C26 34 30 20 40 8 Z" ${F} ${L} stroke-width="1.2"/>`;
+    for (let k = 0; k < 9; k++){ const y = 18 + k*10; g += `<path d="M${30 - (k<4?k:4)} ${y} Q40 ${y+5} ${50 + (k<4?k:4)} ${y-1}" ${L} stroke-width=".7" opacity=".8"/>`; }
+    for (let k = 0; k < 10; k++){ const y = 22 + k*11, side = k%2 ? 1 : -1, x = 40 + side*(11 - Math.abs(k-3)*1.2);
+      g += `<path d="M${x.toFixed(1)} ${y} L${(x + side*(12 - k*.7)).toFixed(1)} ${y - 7 + k*.3}" ${L} stroke-width="1"/>`; }
+  }
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><g filter="url(#wobble)">${g}</g></svg>`;
+}
+function anyShell(kind, type, i){
+  if (kind === "paint") return paintedShell(type);
+  if (kind === "sketch") return type === "scallop" || type === "auger" || type === "conch" || type === "nautilus" ? shellSVG(type, "pencil", i+11) : sketchShell(type);
+  return shellSVG(type, kind, i+1);   // "red" or "navy" ink drawings
+}
+
 document.querySelectorAll(".drawn-inline").forEach((el,i) => el.innerHTML = shellSVG(el.dataset.shell, el.dataset.color, i+5));
 
 function placeBeachThings(){
-  const wrap = document.querySelector(".card-wrap"), W = wrap.clientWidth, H = wrap.clientHeight, mobile = innerWidth < 640;
-  // hand-drawn shells tucked around the card: [type, colour, left %, top %, width px, rotation]
-  // navy and red shells overlap the card's edges; white ones sit out on the water
+  const mobile = innerWidth < 640;
+  // [kind, type, left %, top %, width px, rotation]. kind: paint = solid colour, sketch = see-through pencil, red / navy = ink
   const layout = mobile ? [
-    ["scallop","red", -5,-4,70,-18], ["starfish","white",79,-7,62,16], ["nautilus","navy",84,89,54,0], ["conch","white",-3,95,50,24]
+    ["paint","pinkScallop", 76,-8,74,16], ["red","scallop",-6,-5,64,-18],
+    ["sketch","pearlClam",-6,88,76,8], ["paint","irisScallop",80,88,66,-14]
   ] : [
-    ["scallop","red", -9,-6,110,-18], ["auger","white",-15,30,44,-22], ["nautilus","navy",-3,58,78,8],
-    ["conch","white",-15,82,82,24], ["starfish","white",88,-9,104,16], ["coral","red",93,24,58,10],
-    ["sanddollar","white",103,54,76,0], ["scallop","navy",90,86,84,24]
+    ["red","scallop",-9,-6,104,-18], ["paint","irisScallop",-17,28,92,-16], ["sketch","murex",-11,52,50,-24],
+    ["sketch","pearlClam",-12,82,112,6], ["paint","pinkScallop",87,-11,116,14], ["paint","sunburst",100,24,88,0],
+    ["sketch","scallop",102,54,74,18], ["paint","giantClam",96,78,92,-8], ["navy","nautilus",84,90,64,0]
   ];
-  $("shells").innerHTML = layout.map(([t,c,x,y,w,r],i) =>
-    `<div class="drawn ${c}" style="left:${x}%;top:${y}%;--s:${w}px;--r:${r}deg;z-index:${c==="white"?0:2}">${shellSVG(t,c,i+1)}</div>`).join("");
-  // a strand of pearls draped over the bottom edge of the card
-  const svg = $("pearlStrand"), pad = 30;
-  svg.setAttribute("width", W + pad*2); svg.setAttribute("height", 90);
-  Object.assign(svg.style, { left: -pad + "px", top: (H - (mobile ? 16 : 34)) + "px", zIndex: 3 });
-  const n = mobile ? 26 : 38, r = mobile ? 5 : 6.5, pts = [];
-  for (let i = 0; i < n; i++){ const t = i/(n-1); pts.push([pad + W*(.08 + t*.84), 14 + Math.sin(t*Math.PI)*(mobile ? 34 : 46) - Math.sin(t*Math.PI*3)*3]); }
-  svg.innerHTML = `<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="rgba(110,75,51,.3)" stroke-width="1"/>` +
-    pts.map(([x,y],i) => `<circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="${r}" fill="rgba(8,26,46,.22)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r - (i%5===0?0:.6)).toFixed(1)}" fill="url(#pearl)"/>`).join("");
+  $("shells").innerHTML = layout.map(([k,t,x,y,w,r],i) =>
+    `<div class="drawn" style="left:${x}%;top:${y}%;--s:${w}px;--r:${r}deg;z-index:${k==="paint"||k==="sketch" && x>95 ? 0 : 2}">${anyShell(k,t,i)}</div>`).join("");
 }
+
+/* ---------- the invitation: break the seal ---------- */
+const cardWrap = document.querySelector(".card-wrap");
+$("wax").onclick = () => {
+  const inv = $("inv"); inv.classList.add("opening");
+  setTimeout(() => inv.classList.add("gone"), reduceMotion ? 0 : 1250);
+  setTimeout(() => { cardWrap.classList.add("open"); $("siteTitle").focus?.(); }, reduceMotion ? 0 : 1700);
+};
+$("reseal").onclick = () => { const inv = $("inv"); inv.classList.remove("opening","gone"); cardWrap.classList.remove("open"); };
 
 /* ---------- welcome content ---------- */
 $("welcomeText").textContent = PARTY.welcome;
@@ -821,6 +955,7 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 
+$("noteTeaser").textContent = PARTY.bride.note.split("!")[0] + "!";
 $("openNote").onclick = () => openDialog(`
   <span class="hand">dear girls,</span>
   <div class="note-body" style="margin-top:14px">
@@ -958,7 +1093,11 @@ const polaroid = (m, i, big) => `
     </div>
   </div>`;
 $("brideFeature").innerHTML = polaroid({ name: PARTY.bride.name, role: "The one we're all here for", title: "The Bride", photo: PARTY.bride.photo }, 0, true);
-$("crewGrid").innerHTML = PARTY.crew.map((m,i) => polaroid({ ...m, photo: m.photo || `images/crew/${m.name.toLowerCase()}.jpg` }, i)).join("");
+const lastName = "Katerina";
+const shuffled = PARTY.crew.filter(m => m.name !== lastName);
+for (let i = shuffled.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
+shuffled.push(...PARTY.crew.filter(m => m.name === lastName));
+$("crewGrid").innerHTML = shuffled.map((m,i) => polaroid({ ...m, photo: m.photo || `images/crew/${m.name.toLowerCase()}.jpg` }, i)).join("");
 
 /* ---------- footer ---------- */
 $("footLine").textContent = "here's to Vicky";
