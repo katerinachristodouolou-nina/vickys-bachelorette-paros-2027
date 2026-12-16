@@ -2,496 +2,847 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>The Bach Club · Vicky's Bachelorette Weekend est. 2027</title>
-<meta name="description" content="Seashells and Wedding Bells ~ Vicky's Bachelorette Weekend in Paros, Greece · 11–14 June 2027">
+<meta name="description" content="Seashells and Wedding Bells. Vicky's bachelorette weekend in Paros, Greece, 11 to 14 June 2027.">
+<meta name="theme-color" content="#BCD6E4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --pearl:#f6f1ea; --white:#ffffff; --cream:#ece2d3; --sand:#d9c7ae;
-    --brown:#6b4a33; --brown-deep:#3e2b1f; --shell:#c9824f; --red:#c8323f;
-    --ink:#3e2b1f; --muted:#8a7464;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Jost',system-ui,sans-serif;font-weight:400;color:var(--ink);background:var(--pearl);line-height:1.65}
-  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
-  .script{font-family:'Pinyon Script',cursive;font-weight:400}
-  a{color:var(--red)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+:root{
+  --white:#FFFDF8; --sand:#E8D8C3; --sand-dry:#F1E6D6; --sand-wet:#D6C1A4;
+  --drift:#6E4B33; --drift-soft:#9A7A60; --haze:#BCD6E4; --sea:#5E8FA8; --sea-deep:#3F6E88;
+  --red:#C8262F; --ink:#3B2A1E;
+  --serif:'Bodoni Moda',Didot,Georgia,serif; --hand:'Mrs Saint Delafield',cursive; --sans:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--white)}
+img{display:block;max-width:100%}
+a{color:var(--red);text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px dashed var(--red);outline-offset:3px}
+.hand{font-family:var(--hand);color:var(--red);font-weight:400;line-height:1}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;letter-spacing:-.015em;color:var(--drift)}
+h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;color:var(--drift)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.narrow{max-width:640px;margin:0 auto}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-  /* ---------- nav ---------- */
-  nav{position:sticky;top:0;z-index:20;background:rgba(246,241,234,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--cream)}
-  nav .inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;gap:10px}
-  nav .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:var(--brown-deep);text-decoration:none;white-space:nowrap}
-  nav ul{list-style:none;display:flex;gap:4px}
-  nav ul a{display:block;text-decoration:none;color:var(--brown);font-size:.82rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
-  nav ul a.active,nav ul a:hover{background:var(--brown-deep);color:var(--pearl)}
-  @media(max-width:520px){nav .brand{display:none} nav .inner{justify-content:center}}
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(255,253,248,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--sand)}
+.logo{font-family:var(--hand);color:var(--red);font-size:2.1rem;line-height:1;text-decoration:none;padding-top:4px}
+.nav ul{list-style:none;display:flex;gap:2px}
+.nav ul a{position:relative;display:block;padding:8px 11px;font-family:var(--serif);font-size:1rem;color:var(--drift);text-decoration:none}
+.nav ul a svg{position:absolute;left:6px;right:6px;bottom:0;width:calc(100% - 12px);height:10px;opacity:0;transition:opacity .2s}
+.nav ul a[aria-current="page"] svg,.nav ul a:hover svg{opacity:1}
+@media(max-width:560px){.logo{display:none}.nav{justify-content:center}.nav ul a{padding:8px 10px;font-size:1rem}}
 
-  /* ---------- pages ---------- */
-  .page{display:none;animation:fade .5s ease}
-  .page.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page{display:none}
+.page.on{display:block}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;min-height:calc(100vh - 54px);display:grid;place-items:center;padding:60px 18px;overflow:hidden;background:var(--sand)}
-  .hero svg.shells{position:absolute;inset:0;width:100%;height:100%}
-  .hero-card{position:relative;background:var(--pearl);border-radius:26px;padding:48px 34px 40px;text-align:center;max-width:620px;width:100%;
-    box-shadow:0 30px 60px rgba(62,43,31,.35),0 2px 0 rgba(255,255,255,.6) inset}
-  .hero-card .kicker{font-family:'Pinyon Script',cursive;color:var(--red);font-size:1.9rem;line-height:1}
-  .hero-card h1{font-size:clamp(3rem,11vw,5.2rem);color:var(--brown-deep);margin:6px 0 4px}
-  .hero-card .subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;color:var(--brown)}
-  .hero-card .where{margin-top:22px;font-family:'Playfair Display',serif;font-weight:600;color:var(--red);font-size:clamp(1.3rem,4.6vw,1.75rem);line-height:1.2}
-  .countdown{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin-top:22px}
-  .cd-unit{min-width:64px}
-  .cd-unit b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(2rem,8vw,2.8rem);color:var(--brown-deep);line-height:1;font-variant-numeric:tabular-nums}
-  .cd-unit:last-child b{color:var(--shell)}
-  .cd-unit span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .cd-sep{font-family:'Playfair Display',serif;font-size:2rem;color:var(--sand);line-height:1.1}
-  .cd-label{margin-top:10px;font-size:.78rem;color:var(--muted);letter-spacing:.06em}
-  .scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:var(--pearl);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+/* ---------- hero: the beach ---------- */
+.beach{position:relative;min-height:100svh;overflow:hidden;background:var(--sand);color:var(--drift)}
+.beach > svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.wave-group{animation:wash 9s cubic-bezier(.45,0,.35,1) infinite}
+.wave-group.w2{animation-delay:-3s;animation-duration:9s}
+.wave-group.w3{animation-delay:-6s;animation-duration:9s}
+.wave-drift{animation:drift 24s linear infinite}
+.w2 .wave-drift{animation-duration:31s;animation-direction:reverse}
+.w3 .wave-drift{animation-duration:38s}
+@keyframes wash{0%{transform:translateY(-28px);opacity:0}14%{opacity:1}55%{transform:translateY(58px);opacity:1}82%{opacity:.5}100%{transform:translateY(-28px);opacity:0}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-1440px)}}
+.wet{animation:wetband 9s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes wetband{0%,10%{transform:translateY(-30px)}60%{transform:translateY(30px)}100%{transform:translateY(-30px)}}
 
-  /* ---------- sections ---------- */
-  section{padding:80px 0}
-  .alt{background:var(--white)}
-  .sec-head{text-align:center;margin-bottom:40px}
-  .sec-head .script{color:var(--red);font-size:2rem;line-height:1;display:block}
-  .sec-head h2{font-size:clamp(2.3rem,6vw,3.2rem);color:var(--brown-deep)}
-  .sec-head p{color:var(--muted);max-width:560px;margin:10px auto 0}
-  .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;color:var(--shell)}
-  .rule::before,.rule::after{content:"";height:1px;width:60px;background:var(--sand)}
+.beach-copy{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 22px 9svh}
+.beach-copy .kicker{font-size:clamp(3.4rem,13vw,6.6rem);transform:rotate(-4deg);margin-bottom:-.05em;text-shadow:0 1px 0 rgba(255,253,248,.6)}
+.beach-copy .tilde{font-family:var(--serif);font-size:2rem;color:var(--drift-soft);line-height:1;margin:.15em 0 .25em}
+.beach-copy .welcome{font-family:var(--serif);font-size:clamp(1.08rem,2.9vw,1.4rem);line-height:1.55;max-width:34ch;color:var(--ink)}
+.title-lockup{margin-top:26px;display:flex;flex-direction:column;align-items:center}
+.title-lockup h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,2.6vw,1.25rem);letter-spacing:.32em;color:var(--drift)}
+.title-lockup p{font-family:var(--serif);font-style:italic;font-size:.98rem;color:var(--drift-soft)}
 
-  .blurb{max-width:720px;margin:0 auto;text-align:center}
-  .blurb .lead{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,3.6vw,1.8rem);line-height:1.45;color:var(--brown-deep)}
-  .blurb .lead em{color:var(--red)}
+.tide{margin-top:22px;display:inline-flex;align-items:baseline;gap:14px;padding:12px 22px 10px;background:rgba(255,253,248,.72);border-radius:999px 999px 999px 999px;backdrop-filter:blur(3px)}
+.tide .n{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.3rem);font-variant-numeric:lining-nums tabular-nums;color:var(--drift);line-height:1}
+.tide .u{font-family:var(--hand);color:var(--red);font-size:1.4rem;margin-left:2px}
+.tide-note{margin-top:8px;font-size:.88rem;color:var(--drift)}
 
-  .note{max-width:640px;margin:0 auto;background:var(--pearl);border:1px solid var(--cream);border-radius:22px;padding:40px 34px;text-align:center;position:relative}
-  .note::before{content:"";position:absolute;inset:10px;border:1px dashed var(--sand);border-radius:16px;pointer-events:none}
-  .note p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;color:var(--brown)}
-  .note .sig{font-family:'Pinyon Script',cursive;color:var(--red);font-size:2.2rem;margin-top:14px;font-style:normal}
-  .tbc{color:var(--muted);font-style:italic}
+.shell-btn{position:absolute;z-index:4;width:var(--s,74px);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 6px 6px rgba(110,75,51,.25))}
+.shell-btn:hover,.shell-btn:focus-visible{transform:rotate(var(--r,0deg)) scale(1.12) translateY(-4px)}
+.shell-btn::after{content:"";position:absolute;inset:-10px}
+.tap-hint{position:absolute;z-index:4;font-family:var(--hand);color:var(--red);font-size:1.5rem;transform:rotate(-8deg);pointer-events:none}
+.pearls{position:absolute;z-index:2;pointer-events:none}
 
-  /* ---------- itinerary ---------- */
-  .days{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-  .day{background:var(--pearl);border:1px solid var(--cream);border-radius:20px;padding:26px 22px;position:relative;overflow:hidden}
-  .day .num{font-family:'Pinyon Script',cursive;color:var(--red);font-size:1.7rem;line-height:1}
-  .day h3{font-size:1.5rem;color:var(--brown-deep);margin:4px 0 12px}
-  .day ul{list-style:none;font-size:.95rem}
-  .day li{padding:6px 0;border-top:1px dashed var(--sand)}
-  .day li:first-child{border-top:none}
-  .day li b{font-weight:500;color:var(--brown)}
-  .day .mini-shell{position:absolute;right:-14px;bottom:-14px;width:80px;opacity:.13}
+/* ---------- welcome sections ---------- */
+.edge{display:block;width:100%;height:40px}
+.sec{padding:76px 0}
+.sec-intro{text-align:center;margin-bottom:38px}
+.sec-intro .hand{font-size:2.6rem;display:block;margin-bottom:-6px}
+.sec-intro p{max-width:46ch;margin:10px auto 0;color:var(--drift)}
 
-  /* ---------- stay ---------- */
-  .stay-grid{display:grid;gap:26px;grid-template-columns:1fr}
-  @media(min-width:820px){.stay-grid{grid-template-columns:1.25fr 1fr}}
-  .gallery{position:relative;border-radius:22px;overflow:hidden;background:var(--brown-deep);aspect-ratio:4/3;box-shadow:0 18px 40px rgba(62,43,31,.18)}
-  .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
-  .gallery img.on{opacity:1}
-  .gbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(246,241,234,.92);color:var(--brown-deep);font-size:1.3rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-  .gbtn:hover{background:var(--white)}
-  .gbtn.prev{left:12px}.gbtn.next{right:12px}
-  .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
-  .dots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.5);cursor:pointer;padding:0}
-  .dots button.on{background:var(--white)}
-  .stay-info h3{font-size:2rem;color:var(--brown-deep)}
-  .stay-info .loc{color:var(--red);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;margin-bottom:12px}
-  .stay-info p{color:var(--brown);margin-bottom:12px}
-  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
-  .facts span{background:var(--pearl);border:1px solid var(--cream);border-radius:999px;padding:5px 13px;font-size:.85rem;color:var(--brown)}
-  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--brown-deep);color:var(--pearl);padding:12px 22px;border-radius:999px;font-weight:500;font-size:.92rem;letter-spacing:.04em;transition:transform .2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.ghost{background:transparent;color:var(--brown-deep);border:1px solid var(--brown-deep)}
-  .btns{display:flex;flex-wrap:wrap;gap:10px}
+.envelope{position:relative;display:block;margin:0 auto;width:min(420px,100%);aspect-ratio:1.55;cursor:pointer;perspective:900px}
+.env-body{position:absolute;inset:0;background:#F6EEE2;border-radius:6px;box-shadow:0 18px 40px rgba(110,75,51,.22);overflow:hidden}
+.env-body::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,#EADDCB 50%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49.6%,#EADDCB 50%) right/50% 100% no-repeat}
+.env-flap{position:absolute;left:0;right:0;top:0;height:58%;background:#EFE4D4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;filter:drop-shadow(0 3px 2px rgba(0,0,0,.06))}
+.envelope:hover .env-flap{transform:rotateX(18deg)}
+.seal{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E0484F,#A51C24 70%);display:grid;place-items:center;box-shadow:0 3px 0 #8d1820,0 6px 12px rgba(0,0,0,.2);z-index:2}
+.seal span{font-family:var(--hand);color:#F7D9D4;font-size:2rem;transform:translateY(3px)}
+.env-label{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--hand);color:var(--red);font-size:1.7rem;z-index:2}
 
-  .map-wrap{margin-top:34px;display:grid;gap:22px;grid-template-columns:1fr}
-  @media(min-width:820px){.map-wrap{grid-template-columns:1.25fr 1fr}}
-  .map{border-radius:22px;overflow:hidden;border:1px solid var(--cream);aspect-ratio:4/3;background:var(--cream)}
-  .map iframe{width:100%;height:100%;border:0;display:block}
-  .nearby h4{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin-bottom:10px}
-  .nearby ul{list-style:none}
-  .nearby li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--sand);font-size:.95rem}
-  .nearby li:first-child{border-top:none}
-  .nearby li span:last-child{color:var(--muted);white-space:nowrap}
+.signposts{display:grid;gap:22px;grid-template-columns:1fr;max-width:760px;margin:0 auto}
+@media(min-width:640px){.signposts{grid-template-columns:1fr 1fr}}
+.post{position:relative;display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--white);padding:20px 22px;border:1px solid var(--sand);border-radius:4px;transform:rotate(var(--r));transition:transform .3s}
+.post:hover{transform:rotate(0) translateY(-3px)}
+.post .hand{font-size:2.3rem}
+.post small{display:block;color:var(--drift-soft);font-size:.9rem}
+.post svg{flex:0 0 52px}
 
-  /* ---------- travel & costs ---------- */
-  .two{display:grid;gap:22px;grid-template-columns:1fr}
-  @media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
-  .card{background:var(--white);border:1px solid var(--cream);border-radius:22px;padding:28px}
-  .card h3{font-size:1.6rem;color:var(--brown-deep);margin-bottom:14px}
-  .rows{list-style:none}
-  .rows li{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px dashed var(--sand)}
-  .rows li:first-child{border-top:none}
-  .rows li span:last-child{font-weight:500;color:var(--brown)}
-  .rows li.total{border-top:1px solid var(--brown);font-weight:500}
-  .pay{margin-top:22px;background:var(--brown-deep);color:var(--pearl);border-radius:22px;padding:26px 28px}
-  .pay h3{color:var(--pearl);font-size:1.5rem;margin-bottom:8px}
-  .pay p{opacity:.92}
-  .pay .handle{display:inline-block;margin-top:12px;background:var(--pearl);color:var(--brown-deep);border-radius:12px;padding:8px 14px;font-weight:500}
+/* ---------- trip: tickets ---------- */
+.trip-top{padding-top:110px}
+.tickets{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.ticket{position:relative;padding:12px 18px 10px;min-width:82px;text-align:center;background:var(--white);border:1px solid var(--sand-wet);border-radius:6px;color:var(--drift);transition:transform .25s,background .25s;
+  -webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket b{display:block;font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1}
+.ticket span{font-size:.85rem}
+@media(max-width:480px){.tickets{flex-wrap:nowrap;gap:8px}.ticket{min-width:0;flex:1;padding:10px 4px 8px}.ticket b{font-size:1.6rem}}
+.ticket[aria-selected="true"]{background:var(--drift);color:var(--white);border-color:var(--drift);transform:translateY(-4px) rotate(-2deg)}
 
-  /* ---------- crew ---------- */
-  .crew-page{background:var(--brown-deep);color:var(--pearl);min-height:calc(100vh - 54px);padding:70px 0 90px;position:relative;overflow:hidden}
-  .crew-page::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(201,130,79,.25),transparent 60%),
-     repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 6px)}
-  .crew-head{text-align:center;position:relative}
-  .crew-head h2{font-size:clamp(3rem,10vw,4.6rem);color:var(--pearl)}
-  .crew-head .script{font-size:clamp(2rem,6vw,2.8rem);color:var(--sand);display:block;margin-top:-4px}
-  .crew-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:34px 26px;margin-top:50px}
-  .polaroid{background:#fbf8f3;padding:12px 12px 14px;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.4);text-align:center;color:var(--ink);transition:transform .3s ease}
-  .polaroid:hover{transform:rotate(0) scale(1.05)!important;z-index:2}
-  .polaroid .role{font-family:'Pinyon Script',cursive;font-size:1.15rem;color:var(--brown);line-height:1;margin-bottom:8px;min-height:1.2em}
-  .polaroid .photo{aspect-ratio:1/1;background:linear-gradient(160deg,var(--cream),var(--sand));display:grid;place-items:center;overflow:hidden}
-  .polaroid .photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-  .polaroid .photo svg{width:56%;opacity:.55}
-  .polaroid .name{font-family:'Pinyon Script',cursive;font-size:1.9rem;color:var(--red);line-height:1.1;margin-top:8px}
-  .polaroid .tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-height:1.1em}
+.day-panel{display:grid;gap:30px;grid-template-columns:1fr;align-items:start}
+@media(min-width:860px){.day-panel{grid-template-columns:1.35fr 1fr}}
+.day-title{font-family:var(--serif);font-size:1.15rem;color:var(--drift-soft);margin-bottom:12px}
+.timeline{list-style:none;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;border-left:2px dotted var(--sand-wet)}
+.timeline li{position:relative;padding:0 0 22px}
+.timeline li::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#efe7dc 55%,#cfc1ae);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.timeline time{font-family:var(--serif);font-size:1.05rem;color:var(--red);font-variant-numeric:lining-nums tabular-nums;margin-right:8px}
+.timeline .what{font-weight:600;color:var(--ink)}
+.timeline .note{display:block;color:var(--drift);font-size:.95rem;margin-top:2px;max-width:56ch}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts a{display:inline-block;font-size:.88rem;text-decoration:none;color:var(--drift);border:1px solid var(--sand-wet);border-radius:999px;padding:4px 12px;background:var(--white)}
+.opts a:hover{border-color:var(--red);color:var(--red)}
+.opts em{font-style:normal;color:var(--drift-soft);font-size:.8rem;margin-right:4px}
 
-  footer{text-align:center;padding:46px 22px 56px;color:var(--muted);font-size:.9rem;background:var(--pearl)}
-  footer .script{display:block;color:var(--red);font-size:2.2rem;line-height:1.1}
+.theme-card{position:sticky;top:84px;background:var(--white);padding:30px 26px 26px;border-radius:3px;box-shadow:0 1px 0 var(--sand),0 20px 40px -18px rgba(110,75,51,.35);transform:rotate(1.2deg)}
+.theme-card .tape{position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(188,214,228,.75);transform:rotate(-3deg)}
+.theme-card small{display:block;font-size:.9rem;color:var(--drift-soft)}
+.theme-card .theme{font-family:var(--hand);color:var(--red);font-size:clamp(2.7rem,7vw,3.4rem);line-height:.95;margin:4px 0 14px}
+.theme-card .dress{font-family:var(--serif);font-size:1.08rem;color:var(--ink);margin-bottom:16px}
+.theme-card .dress i{color:var(--drift)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin-bottom:18px}
+.chip{background:#fff;border:1px solid #eee4d7;padding:5px 5px 7px;border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.06)}
+.chip i{display:block;aspect-ratio:1/1.05;border-radius:1px}
+.chip b{display:block;font-size:.66rem;font-weight:600;color:var(--ink);margin-top:5px;line-height:1.2}
+.chip span{display:block;font-size:.62rem;color:var(--drift-soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;font-size:.95rem;padding:11px 20px;border-radius:999px;background:var(--drift);color:var(--white);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--ink)}
+.btn.line{background:transparent;color:var(--drift);border:1px solid var(--drift)}
+.btn.line:hover{background:var(--drift);color:var(--white)}
+.btn.red{background:var(--red)}
+
+/* ---------- stay ---------- */
+.stay{background:linear-gradient(180deg,var(--haze),#dbe9f0 60%,var(--white))}
+.stay-grid{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:860px){.stay-grid{grid-template-columns:1.3fr 1fr;align-items:center}}
+.gallery{position:relative;border-radius:200px 200px 10px 10px;overflow:hidden;aspect-ratio:4/4.3;background:var(--sea-deep);box-shadow:0 24px 50px -20px rgba(63,110,136,.6)}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;cursor:zoom-in}
+.gallery img.on{opacity:1}
+.g-nav{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;z-index:2}
+.g-nav button.arrow{width:40px;height:40px;border-radius:50%;background:rgba(255,253,248,.92);color:var(--drift);font-family:var(--serif);font-size:1.3rem;display:grid;place-items:center}
+.g-dots{display:flex;gap:6px}
+.g-dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,253,248,.55)}
+.g-dots button.on{background:#fff;transform:scale(1.3)}
+.stay-info .hand{font-size:2.3rem}
+.stay-info h2{margin-bottom:10px}
+.stay-info p{color:var(--ink);margin-bottom:14px;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 20px;padding:0;list-style:none;color:var(--drift);font-size:.95rem}
+.facts li::before{content:"✶ ";color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.map-row{display:grid;gap:24px;grid-template-columns:1fr;margin-top:44px}
+@media(min-width:860px){.map-row{grid-template-columns:1.3fr 1fr}}
+.map{border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--sand);border:6px solid var(--white);box-shadow:0 10px 30px -12px rgba(63,110,136,.5)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.nearby h3{margin-bottom:6px}
+.nearby ul{list-style:none;margin-bottom:18px}
+.nearby li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dotted var(--sand-wet);font-size:.96rem}
+.nearby li span:last-child{color:var(--drift-soft);white-space:nowrap}
+
+/* ---------- money ---------- */
+.money-grid{display:grid;gap:34px;grid-template-columns:1fr;align-items:start}
+@media(min-width:860px){.money-grid{grid-template-columns:1fr 1fr}}
+.receipt{position:relative;background:#fff;padding:30px 28px 38px;box-shadow:0 16px 34px -16px rgba(110,75,51,.4);transform:rotate(-1deg);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat}
+.receipt h3{text-align:center}
+.receipt .sub{text-align:center;color:var(--drift-soft);font-size:.88rem;margin-bottom:18px}
+.line-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px dashed var(--sand-wet)}
+.line-item input{appearance:none;width:22px;height:22px;border:1.5px solid var(--drift-soft);border-radius:50%;margin-top:2px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.line-item input:checked{background:var(--red);border-color:var(--red)}
+.line-item input:checked::after{content:"✓";color:#fff;font-size:.8rem}
+.line-item input:disabled{opacity:.35;cursor:default}
+.line-item .label b{font-weight:600}
+.line-item .label small{display:block;color:var(--drift);font-size:.86rem}
+.line-item .label a{font-size:.86rem}
+.line-item .amt{font-family:var(--serif);font-size:1.15rem;color:var(--ink);white-space:nowrap}
+.line-item.paid .label b,.line-item.paid .amt{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.total{display:flex;justify-content:space-between;padding-top:14px;border-top:2px solid var(--drift);font-family:var(--serif);font-size:1.25rem}
+.paid-stamp{position:absolute;right:20px;top:20px;font-family:var(--hand);color:var(--red);font-size:2.4rem;transform:rotate(12deg);border:2px solid var(--red);border-radius:8px;padding:6px 12px 0;opacity:0;transition:opacity .3s}
+.receipt.done .paid-stamp{opacity:.85}
+.receipt-tip{text-align:center;font-size:.85rem;color:var(--drift-soft);margin-top:12px}
+.pay-card{background:var(--drift);color:var(--white);border-radius:14px;padding:28px}
+.pay-card .hand{color:#F4C9C4;font-size:2.4rem}
+.pay-card p{margin:6px 0 14px;opacity:.95}
+.deadlines{list-style:none;margin-top:6px}
+.deadlines li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,253,248,.18)}
+.deadlines li span:last-child{font-family:var(--serif);font-style:italic}
+.handle{display:inline-block;margin-top:14px;background:var(--white);color:var(--drift);border-radius:8px;padding:7px 14px;font-weight:500;font-size:.92rem}
+
+/* ---------- extras: postcards ---------- */
+.postcards{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pc{perspective:1000px;height:200px;cursor:pointer}
+.pc-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.9,.4,1);transform-style:preserve-3d}
+.pc.flip .pc-in{transform:rotateY(180deg)}
+.pc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;padding:20px;box-shadow:0 10px 24px -12px rgba(110,75,51,.4);display:flex;flex-direction:column}
+.pc-front{background:var(--c,var(--haze));color:var(--ink);justify-content:space-between}
+.pc-front .hand{font-size:2.5rem;color:var(--red)}
+.pc-front .price{font-family:var(--serif);font-size:1rem;color:var(--drift)}
+.pc-front .stamp{position:absolute;top:14px;right:14px;width:46px;height:54px;border:2px dotted rgba(110,75,51,.5);display:grid;place-items:center}
+.pc-back{background:var(--white);transform:rotateY(180deg);border:1px solid var(--sand)}
+.pc-back p{font-size:.93rem;color:var(--ink);flex:1}
+.pc-back a{font-size:.9rem}
+.flip-hint{font-size:.8rem;color:var(--drift-soft)}
+
+/* ---------- crew ---------- */
+.crew-page{padding:140px 0 80px;background:var(--sand-dry)}
+.crew-page .cabana{position:absolute;top:54px;left:0;right:0;height:62px;background:repeating-linear-gradient(90deg,var(--haze) 0 34px,var(--white) 34px 68px);
+  -webkit-mask:radial-gradient(17px at 17px 100%,#0000 97%,#000) 0 0/34px 100% repeat-x;mask:radial-gradient(17px at 17px 100%,#0000 97%,#000) 0 0/34px 100% repeat-x;opacity:.9}
+.crew-head{text-align:center;margin:8px 0 40px}
+.crew-head h2{font-size:clamp(2.6rem,9vw,4rem)}
+.crew-head .hand{font-size:clamp(2.6rem,8vw,3.6rem);display:block;margin-top:6px}
+.crew-head p{color:var(--drift);font-size:.95rem;margin-top:6px}
+.bride-feature{display:flex;justify-content:center;margin-bottom:46px}
+.crew-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 22px}
+@media(min-width:700px){.crew-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+.polaroid{perspective:1000px;transform:rotate(var(--r));cursor:pointer;position:relative}
+.polaroid .tape{position:absolute;z-index:2;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(232,216,195,.85);transform:rotate(var(--tr,-4deg));box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pol-in{position:relative;transition:transform .7s cubic-bezier(.3,.9,.4,1);transform-style:preserve-3d}
+.polaroid.flip .pol-in{transform:rotateY(180deg)}
+.pol-face{background:#FFFEFB;padding:10px 10px 12px;box-shadow:0 12px 24px -10px rgba(59,42,30,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pol-face .photo{aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.pol-face .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.85) sepia(.08)}
+.pol-face .name{font-family:var(--hand);color:var(--red);font-size:2.1rem;line-height:1;text-align:center;margin-top:8px}
+.pol-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;background:#FFFEFB repeating-linear-gradient(transparent 0 27px,rgba(188,214,228,.6) 27px 28px)}
+.pol-back small{font-family:var(--serif);font-style:italic;color:var(--drift-soft);font-size:.95rem}
+.pol-back .title{font-family:var(--hand);color:var(--red);font-size:2.3rem;line-height:1;margin:6px 0}
+.pol-back .who{font-family:var(--serif);font-size:1.05rem;color:var(--drift)}
+.polaroid.big{width:min(260px,70vw)}
+.polaroid.big .name{font-size:2.6rem}
+
+/* ---------- dialog ---------- */
+dialog{border:0;padding:0;background:transparent;max-width:min(560px,92vw);width:100%;margin:auto}
+dialog::backdrop{background:rgba(59,42,30,.45);backdrop-filter:blur(3px)}
+dialog[open] .sheet{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.sheet{position:relative;background:var(--white);border-radius:6px;padding:34px 28px 28px;max-height:88vh;overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.close{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;font-size:1.4rem;color:var(--drift);display:grid;place-items:center}
+.close:hover{background:var(--sand-dry)}
+.sheet .hand{font-size:2.6rem}
+.note-body{display:grid;gap:22px;grid-template-columns:1fr;align-items:center}
+@media(min-width:560px){.note-body{grid-template-columns:150px 1fr}}
+.note-body .mini{background:#fff;padding:8px 8px 26px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4);transform:rotate(-4deg);max-width:170px;margin:0 auto}
+.note-body p{font-family:var(--serif);font-size:1.08rem;line-height:1.65;color:var(--ink)}
+.note-body .sig{font-family:var(--hand);color:var(--red);font-size:2.6rem;line-height:1;margin-top:10px}
+.mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.mood-grid img{width:100%;height:260px;object-fit:cover;border-radius:3px}
+.lightbox .sheet{padding:10px;background:#111}
+.lightbox img{width:100%;max-height:80vh;object-fit:contain}
+.shell-note{text-align:center}
+.shell-note p{font-family:var(--serif);font-size:1.15rem;margin-top:8px}
+
+footer{position:relative;text-align:center;padding:60px 20px 70px;background:var(--white);color:var(--drift)}
+footer .hand{font-size:2.8rem;display:block}
+footer small{color:var(--drift-soft)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .wave-group{opacity:1}
+}
 </style>
 </head>
 <body>
 
 <!--
-  ✏️  HOW TO EDIT THIS PAGE
-  All the party details live in the PARTY object near the bottom of this file
-  (search for "const PARTY"). Change the text there and everything updates.
-  Crew photos: upload to images/crew/<firstname>.jpg (lowercase, e.g. images/crew/naomi.jpg)
+  ✏️ HOW TO EDIT THIS PAGE
+  All party details live in the PARTY object near the bottom (search for "const PARTY").
+  Crew photos: images/crew/<firstname>.jpg · Mood boards: images/mood/ · Villa: images/stay/
 -->
 
-<nav><div class="inner">
-  <a class="brand" href="#home">The Bach Club</a>
-  <ul>
-    <li><a href="#home" data-page="home">Welcome</a></li>
-    <li><a href="#trip" data-page="trip">The Trip</a></li>
-    <li><a href="#crew" data-page="crew">The Crew</a></li>
-  </ul>
-</div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    <radialGradient id="pearl" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#F6EFE6"/><stop offset=".8" stop-color="#E2D6C6"/><stop offset="1" stop-color="#C9B8A3"/>
+    </radialGradient>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3F7593"/><stop offset=".5" stop-color="#6FA2BB"/><stop offset="1" stop-color="#A9CBDB"/>
+    </linearGradient>
+    <filter id="sandNoise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .22  0 0 0 .28 0" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gg"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge>
+    </filter>
+    <!-- hand-drawn shells -->
+    <symbol id="scallop" viewBox="0 0 100 92">
+      <g filter="url(#wobble)" stroke="#6E4B33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 88 L38 80 L36 74 L64 74 L62 80 Z" fill="#F3E7D7"/>
+        <path d="M50 78 C26 77 8 62 6 42 C5 30 9 22 14 18 C17 13 22 10 27 9 C31 5 37 4 42 5 C46 2 54 2 58 5 C63 4 69 5 73 9 C78 10 83 13 86 18 C91 22 95 30 94 42 C92 62 74 77 50 78 Z" fill="#FBF4EA"/>
+        <path d="M50 76 L14 20 M50 76 L27 10 M50 76 L42 6 M50 76 L58 6 M50 76 L73 10 M50 76 L86 20 M50 76 L7 40 M50 76 L93 40" fill="none" opacity=".75"/>
+        <path d="M20 52 C24 54 28 54 32 52 M68 52 C72 54 76 54 80 52 M40 30 C44 32 48 32 52 30" fill="none" opacity=".4"/>
+      </g>
+    </symbol>
+    <symbol id="conch" viewBox="0 0 100 100">
+      <g filter="url(#wobble)" stroke="#6E4B33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 70 C10 52 22 30 44 22 C60 16 80 18 90 10 C88 30 82 46 70 58 C60 70 46 82 30 86 C24 84 20 78 18 70 Z" fill="#F6E4D4"/>
+        <path d="M30 86 C38 74 52 66 68 60 M24 76 C34 62 50 52 72 46 M22 62 C34 48 54 38 80 32" fill="none" opacity=".6"/>
+        <path d="M44 22 C48 30 46 38 40 44 C34 48 28 46 26 40" fill="none" opacity=".7"/>
+        <path d="M70 58 C74 66 72 74 66 78" fill="#EBC8B4"/>
+      </g>
+    </symbol>
+    <symbol id="star" viewBox="0 0 100 100">
+      <g filter="url(#wobble)" stroke="#6E4B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M50 6 C54 26 58 34 76 30 C92 28 92 34 78 44 C66 52 68 60 82 80 C86 88 80 90 72 84 C58 72 52 70 42 84 C34 94 26 92 30 80 C36 62 34 56 20 48 C6 40 8 32 24 34 C42 36 46 28 50 6 Z" fill="#F1D3B8"/>
+        <g fill="#6E4B33" stroke="none" opacity=".45"><circle cx="50" cy="26" r="1.6"/><circle cx="50" cy="40" r="1.6"/><circle cx="64" cy="42" r="1.6"/><circle cx="36" cy="44" r="1.6"/><circle cx="58" cy="60" r="1.6"/><circle cx="42" cy="60" r="1.6"/><circle cx="70" cy="70" r="1.4"/><circle cx="34" cy="74" r="1.4"/></g>
+      </g>
+    </symbol>
+    <symbol id="cowrie" viewBox="0 0 100 70">
+      <g filter="url(#wobble)" stroke="#6E4B33" stroke-width="1.8" stroke-linecap="round">
+        <ellipse cx="50" cy="35" rx="44" ry="28" fill="#FCF6EE"/>
+        <path d="M10 37 C30 30 70 30 90 37" fill="none"/>
+        <path d="M22 34 l0 6 M32 32 l0 6 M42 31 l0 6 M52 31 l0 6 M62 31 l0 6 M72 32 l0 6 M80 34 l0 5" fill="none" opacity=".6"/>
+      </g>
+    </symbol>
+    <symbol id="squiggle" viewBox="0 0 100 10"><path d="M2 6 C14 1 22 9 34 5 S56 1 66 6 S86 9 98 4" fill="none" stroke="#C8262F" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
 
-<!-- =================== PAGE 1 · WELCOME =================== -->
-<main class="page" id="page-home">
-  <header class="hero">
-    <svg class="shells" id="shellBg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-    <div class="hero-card">
-      <div class="kicker">Seashells &amp; Wedding Bells</div>
-      <h1 id="siteTitle"></h1>
-      <div class="subtitle" id="siteSubtitle"></div>
-      <div class="where" id="where"></div>
-      <div class="countdown" id="countdown"></div>
-      <div class="cd-label" id="cdLabel"></div>
-    </div>
-    <div class="scroll-hint">Scroll ↓</div>
-  </header>
+<header class="nav" id="nav">
+  <a class="logo" href="#welcome">The Bach Club</a>
+  <nav aria-label="Pages"><ul>
+    <li><a href="#welcome" data-page="welcome">Welcome<svg viewBox="0 0 100 10" preserveAspectRatio="none"><use href="#squiggle"/></svg></a></li>
+    <li><a href="#trip" data-page="trip">The Trip<svg viewBox="0 0 100 10" preserveAspectRatio="none"><use href="#squiggle"/></svg></a></li>
+    <li><a href="#crew" data-page="crew">The Crew<svg viewBox="0 0 100 10" preserveAspectRatio="none"><use href="#squiggle"/></svg></a></li>
+  </ul></nav>
+</header>
 
-  <section>
-    <div class="wrap blurb">
-      <p class="lead" id="blurb"></p>
-      <div class="rule">✦</div>
+<!-- ======================= WELCOME ======================= -->
+<main class="page" id="page-welcome">
+  <section class="beach" aria-label="Welcome">
+    <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="1440" height="900" fill="#E8D8C3" filter="url(#sandNoise)"/>
+      <g class="wet"><path id="wetPath" fill="#D6C1A4" opacity=".7"/></g>
+      <path id="seaPath" fill="url(#seaGrad)"/>
+      <g class="wave-group w3"><g class="wave-drift"><path class="wave" data-y="270" data-amp="14" fill="#9CC3D5" opacity=".75"/><path class="foam" data-y="270" data-amp="14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g></g>
+      <g class="wave-group w2"><g class="wave-drift"><path class="wave" data-y="262" data-amp="18" fill="#A9CDDC" opacity=".8"/><path class="foam" data-y="262" data-amp="18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></g></g>
+      <g class="wave-group"><g class="wave-drift"><path class="wave" data-y="254" data-amp="15" fill="#BCD6E4" opacity=".85"/><path class="foam" data-y="254" data-amp="15" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/></g></g>
+    </svg>
+
+    <svg class="pearls" id="pearlStrand" aria-hidden="true"></svg>
+    <div id="shells"></div>
+    <div class="tap-hint" id="tapHint">tap a shell</div>
+
+    <div class="beach-copy">
+      <div class="kicker hand">Seashells and Wedding Bells</div>
+      <div class="tilde">~</div>
+      <p class="welcome" id="welcomeText"></p>
+      <div class="title-lockup">
+        <h1 id="siteTitle"></h1>
+        <p id="siteSub"></p>
+      </div>
+      <div class="tide" id="countdown" role="timer" aria-live="off"></div>
+      <div class="tide-note" id="tideNote"></div>
     </div>
   </section>
 
-  <section class="alt">
+  <svg class="edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" style="background:#E8D8C3"><path d="M0 18 C120 34 240 2 360 18 S600 34 720 18 960 2 1080 18 1320 34 1440 18 V40 H0Z" fill="#FFFDF8"/></svg>
+
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="script">with love</span><h2>A Note From the Bride</h2></div>
-      <div class="note">
-        <p id="brideNote"></p>
-        <div class="sig" id="brideSig"></div>
-      </div>
-      <div style="text-align:center;margin-top:40px">
-        <a class="btn" href="#trip">See the trip →</a>
+      <div class="sec-intro"><span class="hand">from the bride</span><h2>A little note for you</h2></div>
+      <button class="envelope" id="openNote" aria-haspopup="dialog" aria-label="Open Vicky's note">
+        <span class="env-body"></span><span class="env-flap"></span>
+        <span class="seal"><span>V</span></span>
+        <span class="env-label">open me</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="sec grain" style="background:var(--sand-dry);padding-top:60px">
+    <div class="wrap">
+      <div class="sec-intro"><span class="hand">where to next</span><h2>Everything you need</h2><p>The plan, the villa, the money bits and the dress codes are on The Trip. Meet the girls on The Crew.</p></div>
+      <div class="signposts">
+        <a class="post" href="#trip" style="--r:-1.5deg">
+          <svg viewBox="0 0 100 92"><use href="#scallop"/></svg>
+          <span><span class="hand">The Trip</span><small>Four days, one villa, three dinner themes</small></span>
+        </a>
+        <a class="post" href="#crew" style="--r:1.2deg">
+          <svg viewBox="0 0 100 100"><use href="#star"/></svg>
+          <span><span class="hand">The Crew</span><small>Eleven girls and their very official titles</small></span>
+        </a>
       </div>
     </div>
   </section>
 </main>
 
-<!-- =================== PAGE 2 · THE TRIP =================== -->
+<!-- ======================= THE TRIP ======================= -->
 <main class="page" id="page-trip">
-  <section>
+  <section class="sec trip-top">
     <div class="wrap">
-      <div class="sec-head"><span class="script">the plan</span><h2>Itinerary</h2><p id="itinIntro"></p><div class="rule">✦</div></div>
-      <div class="days" id="days"></div>
+      <div class="sec-intro"><span class="hand">the plan</span><h2>Itinerary</h2><p>Pick a day. Times are a guide, the dress codes are not.</p></div>
+      <div class="tickets" role="tablist" id="tickets"></div>
+      <div class="day-panel" id="dayPanel" role="tabpanel"></div>
     </div>
   </section>
 
-  <section class="alt" id="stay">
+  <section class="sec stay" id="stay">
     <div class="wrap">
-      <div class="sec-head"><span class="script">home sweet villa</span><h2>Our Stay</h2><div class="rule">✦</div></div>
       <div class="stay-grid">
         <div class="gallery" id="gallery">
-          <button class="gbtn prev" aria-label="Previous photo">‹</button>
-          <button class="gbtn next" aria-label="Next photo">›</button>
-          <div class="dots"></div>
+          <div class="g-nav"><button class="arrow" data-dir="-1" aria-label="Previous photo">‹</button><div class="g-dots"></div><button class="arrow" data-dir="1" aria-label="Next photo">›</button></div>
         </div>
         <div class="stay-info">
-          <div class="loc" id="stayLoc"></div>
-          <h3 id="stayName"></h3>
+          <span class="hand">home sweet villa</span>
+          <h2 id="stayName"></h2>
           <p id="stayDesc"></p>
-          <div class="facts" id="stayFacts"></div>
-          <div class="btns">
-            <a class="btn" id="bookingLink" target="_blank" rel="noopener">View on Booking.com ↗</a>
-          </div>
+          <ul class="facts" id="stayFacts"></ul>
+          <div class="btns"><a class="btn" id="bookingLink" target="_blank" rel="noopener">See it on Booking.com</a></div>
         </div>
       </div>
-
-      <div class="map-wrap">
-        <div class="map"><iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of our villa"></iframe></div>
+      <div class="map-row">
+        <div class="map"><iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing Villa Rojo"></iframe></div>
         <div class="nearby">
-          <h4>What's nearby</h4>
+          <h3>Close by</h3>
           <ul id="nearby"></ul>
-          <div class="btns" style="margin-top:18px">
-            <a class="btn ghost" id="mapLink" target="_blank" rel="noopener">📍 Open in Google Maps ↗</a>
-          </div>
+          <a class="btn line" id="mapLink" target="_blank" rel="noopener">Open in Google Maps</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="script">getting there</span><h2>Our Travel</h2><p id="travelIntro"></p><div class="rule">✦</div></div>
-      <div class="two">
-        <div class="card"><h3>The Costs</h3><ul class="rows" id="costs"></ul></div>
-        <div class="card"><h3>Payment Deadlines</h3><ul class="rows" id="deadlines"></ul></div>
+      <div class="sec-intro"><span class="hand">the money bits</span><h2>Costs and deadlines</h2><p id="moneyIntro"></p></div>
+      <div class="money-grid">
+        <div>
+          <div class="receipt" id="receipt">
+            <div class="paid-stamp">all paid!</div>
+            <h3>Per person</h3>
+            <div class="sub">Tick each one off once you've paid</div>
+            <div id="lineItems"></div>
+            <div class="total"><span>Total</span><span id="total"></span></div>
+          </div>
+          <p class="receipt-tip">Your ticks are saved on your own phone only.</p>
+        </div>
+        <div class="pay-card">
+          <span class="hand">how to pay</span>
+          <p id="payNote"></p>
+          <ul class="deadlines" id="deadlines"></ul>
+          <div class="handle" id="payHandle"></div>
+        </div>
       </div>
-      <div class="pay">
-        <h3>How to pay</h3>
-        <p id="payNote"></p>
-        <div class="handle" id="payHandle"></div>
-      </div>
+    </div>
+  </section>
+
+  <section class="sec grain" style="background:var(--sand-dry)">
+    <div class="wrap">
+      <div class="sec-intro"><span class="hand">if we have time</span><h2>Cheap extras</h2><p>Tap a postcard to turn it over.</p></div>
+      <div class="postcards" id="postcards"></div>
     </div>
   </section>
 </main>
 
-<!-- =================== PAGE 3 · THE CREW =================== -->
+<!-- ======================= THE CREW ======================= -->
 <main class="page" id="page-crew">
-  <div class="crew-page">
-    <div class="wrap">
+  <section class="crew-page grain" style="position:relative">
+    <div class="cabana" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative;z-index:1">
       <div class="crew-head">
         <h2>The Crew</h2>
-        <span class="script" id="crewName"></span>
+        <span class="hand" id="crewName"></span>
+        <p>Tap a polaroid to see her job for the weekend.</p>
       </div>
+      <div class="bride-feature" id="brideFeature"></div>
       <div class="crew-grid" id="crewGrid"></div>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer>
-  <span class="script" id="footLine"></span>
-  <span id="footMeta"></span>
+  <span class="hand" id="footLine"></span>
+  <small id="footMeta"></small>
 </footer>
+
+<dialog id="dlg"><div class="sheet"><button class="close" aria-label="Close">×</button><div id="dlgBody"></div></div></dialog>
 
 <script>
 /* =========================================================
-   ✏️  EDIT EVERYTHING HERE
+   ✏️ EDIT EVERYTHING HERE
    ========================================================= */
 const PARTY = {
-  title: "The Bach Club",
+  title: "THE BACH CLUB",
   subtitle: "Vicky's Bachelorette Weekend est. 2027",
-  bride: "Vicky",
+  welcome: "Welcome to Vicky's Bachelorette Weekend, taking place in Paros, Greece. We are so excited to celebrate our girl and make this an unforgettable experience!",
   place: "Paros, Greece",
-  dates: "11 – 14 June 2027",
-  flyDate: "2027-06-11T00:00:00",       // countdown target: the day we fly
-  blurb: "<em>Seashells and Wedding Bells</em> ~ Welcome to Vicky's Bachelorette Weekend, taking place in Paros, Greece. We are so excited to celebrate our girl and make this an unforgettable experience!",
+  dates: "11 to 14 June 2027",
+  flyDate: "2027-06-11T05:00:00+03:00",   // Friday flight from Larnaca (Cyprus time)
 
-  brideNote: "",                         // ← paste Vicky's note here
-  brideSig: "Vicky",
+  bride: { name: "Vicky", photo: "images/vicky.jpg",
+    note: "I feel so incredibly lucky to have each of you by my side during such a special time in my life! Thank you for all of your love, support, and for being part of this exciting journey with me. I truly couldn't imagine celebrating this chapter without you all. I am SO excited to spend an unforgettable bachelorette weekend together, make the best memories, and celebrate with my favorite girls! I love you all and can't wait!" },
 
-  itineraryIntro: "Four days of sun, sea and celebrating our girl. Full plans coming soon.",
+  // little notes hidden under the shells on the first page
+  shellNotes: [
+    { icon: "scallop", title: "Friday", text: "PJ's & Prosecco by the firepit. Wear your something blue." },
+    { icon: "star",    title: "Saturday", text: "Sequins, shimmer and feathers. Dancing Queens & Diamond Rings." },
+    { icon: "conch",   title: "Sunday", text: "Pottery in the morning, Antiparos for lunch, golden hour glam at night." },
+    { icon: "cowrie",  title: "Don't forget", text: "Villa share is due by 31 March. Pottery is paid straight away." }
+  ],
+
   days: [
-    { label: "Day one",   date: "Friday 11th",   items: [] },
-    { label: "Day two",   date: "Saturday 12th", items: [] },
-    { label: "Day three", date: "Sunday 13th",   items: [] },
-    { label: "Day four",  date: "Monday 14th",   items: [] }
-    // items look like: { time: "8:00 PM", what: "Sunset drinks in Naoussa" }
+    { tab: "Fri", num: "11", title: "Friday 11 June", items: [
+        { t: "05:00", what: "Depart from Larnaca Airport" },
+        { t: "06:45", what: "Arrive in Athens" },
+        { t: "12:00", what: "Ferry lands in Parikia" },
+        { t: "12:30", what: "Pick up the vans + supermarket shopping" },
+        { t: "13:00", what: "Check in to Villa Rojo", note: "Unpack, hang the decorations, and get straight in the pool." },
+        { t: "19:00", what: "Dinner at the villa", note: "Pasta bar, wine, and more." },
+        { t: "20:30", what: "Party games & cocktails by the firepit" }
+      ],
+      theme: { name: "PJ's & Prosecco", dress: "Her something blue", detail: "Matching PJ sets, gifted by the maid of honor",
+        swatches: [["Powder Puff","#CADCEA"],["Something Blue","#8FB0CF"],["Cornflower","#6E8FBA"],["Sea Mist","#E4ECF0"],["Prosecco","#EBDDB4"]],
+        mood: ["images/mood/fri-1.jpg","images/mood/fri-2.jpg"] } },
+
+    { tab: "Sat", num: "12", title: "Saturday 12 June", items: [
+        { t: "09:00", what: "Slow breakfast at the villa" },
+        { t: "11:00", what: "Beach club day", options: [["Option 1","Santa Maria Beach Bar","https://www.santamariaparos.com/"],["Option 2","Punda Coast","https://pundacoast.com/"]] },
+        { t: "17:30", what: "Back to the villa to rest and recharge" },
+        { t: "20:30", what: "Dinner at Stilvi Paros", options: [["","Stilvi Paros","https://stilviparos.com/"]] },
+        { t: "22:30", what: "Barbarossa Bar", note: "For after-dinner drinks and dancing.", options: [["","Barbarossa Bar","https://barbarossabar.gr/"]] }
+      ],
+      theme: { name: "Dancing Queens & Diamond Rings", dress: "Glitz, glam & sparkle", detail: "Sequins, sparkle, shimmer, feathers",
+        swatches: [["Champagne","#E7D3AC"],["Mermaid","#8FCFC4"],["Disco Lilac","#C7AAD6"],["Sequin Blush","#EFA8B6"],["Silver Screen","#C9CDD2"],["Gold Foil","#C49B4C"]],
+        mood: ["images/mood/sat-1.jpg","images/mood/sat-2.jpg"] } },
+
+    { tab: "Sun", num: "13", title: "Sunday 13 June", items: [
+        { t: "08:30", what: "Breakfast on the road" },
+        { t: "09:15", what: "Drive to the pottery studio near Pounta", note: "About 35 minutes. The studio is on the road from Pounta to Kampos." },
+        { t: "10:00", what: "Pottery class", note: "A 3-hour class with a local ceramic artist. Learn hand-building and try the pottery wheel. Clay, tools, paint, firing and drinks are included. Booked as a private group for 12, €70 each.", options: [["","Book the class","https://www.airbnb.com/experiences/3859756?adults=12&children=0&infants=0"]] },
+        { t: "13:15", what: "Hop over to Antiparos for lunch at SAPOU", note: "Park at Pounta and take the little ferry as foot passengers. It runs every 30 minutes and takes 7 minutes. Lunch in Antiparos town, then a walk down the main street.", options: [["","SAPOU","https://sapou.gr/"],["","Ferry times","https://antiparos.com/paros-antiparos-ferry-boat-schedule/"]] },
+        { t: "16:30", what: "Back to the villa", note: "Pool and rest. Then get ready for the last night!" },
+        { t: "20:30", what: "Dinner in Naoussa town", options: [["Option 1","Thallos","https://www.thallosrestaurant.com/"],["Option 2","SAMA","https://www.instagram.com/sama_paros"]] },
+        { t: "22:30", what: "After-dinner drinks & dancing", note: "Spot to be confirmed." }
+      ],
+      theme: { name: "Sunkissed Send Off", dress: "Golden hour glam", detail: "Gold, orange, pink, yellow",
+        swatches: [["Marigold","#E7A93B"],["Tangerine","#E57C3E"],["Sunset Pink","#E8909C"],["Butter","#F2D77E"],["Bronzed","#B5733F"]],
+        mood: ["images/mood/sun-1.jpg","images/mood/sun-2.jpg"] } },
+
+    { tab: "Mon", num: "14", title: "Monday 14 June", items: [
+        { t: "09:30", what: "Brunch at the villa and a last swim", note: "Use up the leftovers, then a final dip in the pool or at Santa Maria beach." },
+        { t: "11:00", what: "Pack up ready for check-out", note: "Leave the villa tidy and confirm the van drop-off with the rental company." },
+        { t: "11:45", what: "Lunch by the water", note: "Seafood and mezze close to the sea.", options: [["","Mikri Santa","https://www.mikrisanta.gr/"],["or","Cannelait Naoussa","https://www.cannelait.gr/"]] },
+        { t: "13:30", what: "Return the vans and catch the ferry from Parikia port" }
+      ],
+      theme: null }
   ],
 
   stay: {
     name: "Villa Rojo",
-    area: "Santa Maria · Paros",
-    description: "A brand-new six-bedroom villa overlooking the Aegean and Santa Maria beach, with a pool, sun terrace and garden — our home base for the weekend.",
-    facts: ["6 bedrooms", "Private pool", "Sea views", "Tennis court", "5 min to Naoussa"],
+    description: "A brand-new six-bedroom villa in Santa Maria, overlooking the Aegean, with a pool, sun terrace, garden and firepit. Our home for the weekend.",
+    facts: ["6 bedrooms", "Private pool", "Sea views", "Firepit", "Tennis court", "Near Naoussa"],
     booking: "https://www.booking.com/hotel/gr/villa-rojo.html?checkin=2027-06-11&checkout=2027-06-14",
     mapQuery: "Villa Rojo, Santa Maria, Paros, Greece",
     photos: [
-      { src: "images/stay/villa-pool-dusk.jpg", alt: "Villa Rojo pool and terrace at dusk" },
-      { src: "images/stay/villa-aerial.jpg",    alt: "Aerial view of Villa Rojo" }
+      ["images/stay/villa-aerial-night.jpg","Villa Rojo from above at night"],
+      ["images/stay/villa-pool-day.jpg","The pool and loungers in the sun"],
+      ["images/stay/villa-pool-dusk.jpg","The pool terrace at dusk"],
+      ["images/stay/villa-aerial.jpg","Aerial view of the villa and hills"]
     ],
-    nearby: [
-      ["Santa Maria Beach", "~3 min drive"],
-      ["Lageri Beach", "~6 min drive"],
-      ["Naoussa Harbour", "~7 min drive"],
-      ["Moraitis Winery", "~5 min drive"],
-      ["Parikia (port)", "~22 min drive"],
-      ["Paros Airport", "~35 min drive"]
-    ]
+    nearby: [["Santa Maria Beach","3 min drive"],["Moraitis Winery","5 min drive"],["Naoussa Harbour","7 min drive"],["Kolymbithres Beach","20 min drive"],["Parikia port","22 min drive"]]
   },
 
-  travelIntro: "Flights will be booked separately — everything else we split as a group.",
+  moneyIntro: "Flights are booked separately. Everything else goes to Katerina (Nina) on Revolut.",
   costs: [
-    ["Flights", "Book your own"],
-    ["Stay", "TBC"],
-    ["Transportation", "TBC"],
-    ["Gift for the Bride", "TBC"],
-    ["Reservations & Extras", "TBC"]
+    { id: "villa",   label: "Villa Rojo", note: "3 nights, split 12 ways", amount: 317, due: "Due 31 March" },
+    { id: "cars",    label: "Transportation", note: "Two rental cars so we all fit", amount: 40, due: "Due 31 May" },
+    { id: "pottery", label: "Pottery class", note: "Paid straight away to hold the booking", amount: 70, due: "Pay now", link: "https://www.airbnb.com/experiences/3859756?adults=12&children=0&infants=0" },
+    { id: "gift",    label: "Gift for the bride", note: "Amount coming soon", amount: null, due: "TBC" },
+    { id: "flights", label: "Flights", note: "Book your own", amount: null, due: "Book your own", noTick: true }
   ],
-  deadlines: [
-    ["Stay", "TBC"],
-    ["Transportation", "TBC"],
-    ["Gift for the Bride", "TBC"],
-    ["Reservations & Extras", "TBC"]
+  payNote: "Send your share to Katerina (Nina) on Revolut, with your name and what it's for in the note.",
+  payHandle: "Revolut username coming soon",
+
+  extras: [
+    { name: "Moraitis Winery", price: "Tastings from about €16", color: "#EAD3C8", text: "Near Naoussa. Open Monday to Saturday, 12 to 8 pm.", link: ["Map","https://www.google.com/maps/search/?api=1&query=Moraitis+Winery+Naoussa+Paros"] },
+    { name: "Petra Farm", price: "From about €25, or €35 with lunch", color: "#DCE6D3", text: "Farm tour and tasting above Kolymbithres. Book 48 hours ahead.", link: ["petrafarm.gr","https://petrafarm.gr/"] },
+    { name: "Kolymbithres", price: "Free", color: "#CFE1EA", text: "The famous smooth granite rock pools, about 20 minutes from the villa.", link: ["Map","https://www.google.com/maps/search/?api=1&query=Kolymbithres+Beach+Paros"] },
+    { name: "St Antonios sunset", price: "Free", color: "#F2DCC2", text: "Sunset at the hilltop monastery near Marpissa, with views over the east coast.", link: ["Map","https://www.google.com/maps/search/?api=1&query=Agios+Antonios+Monastery+Marpissa+Paros"] },
+    { name: "Boat day", price: "About €100 to €120 each", color: "#C9DCEA", text: "The splurge: a private boat to Antiparos and Despotiko. About €400 to €500 per boat, plus €200 fuel.", link: ["See boats","https://www.manawa.com/en-GB/activity/greece/paros/boat-tours/full-day-boat-tour-to-antiparos-and-despotiko-from-paros/15524"] },
+    { name: "Byzantine Path", price: "Free", color: "#E6DDCF", text: "A 3.5 km marble path from Lefkes to Prodromos, about 1.5 hours. Lefkes is the prettiest inland village for photos.", link: ["Map","https://www.google.com/maps/search/?api=1&query=Byzantine+Path+Lefkes+Paros"] }
   ],
-  payNote: "For all costs except flights, please send your share to Katerina (Nina) on Revolut.",
-  payHandle: "Revolut details coming soon",
 
   crewName: "The Coastal Group",
   crew: [
-    { name: "Katerina", role: "Maid of Honor", tag: "Planner" },
-    { name: "Naomi",    role: "Bridesmaid",    tag: "Mama bear" },
-    { name: "Eleni",    role: "Bridesmaid",    tag: "" },
-    { name: "Stavros",  role: "Bridesmaid",    tag: "Troublemaker" },
-    { name: "Christina",role: "Bridesmaid",    tag: "" },
-    { name: "Angela",   role: "Bridesmaid",    tag: "" },
-    { name: "Olga",     role: "Bridesmaid",    tag: "" },
-    { name: "Maria",    role: "Bridesmaid",    tag: "" },
-    { name: "Agathi",   role: "Bridesmaid",    tag: "" },
-    { name: "Marita",   role: "Bridesmaid",    tag: "Our local guide" },
-    { name: "Marilena", role: "Bridesmaid",    tag: "" }
+    { name: "Katerina",  role: "Maid of Honor", title: "The Planner" },
+    { name: "Naomi",     role: "Bridesmaid", title: "The Hype Woman" },
+    { name: "Eleni",     role: "Bridesmaid", title: "The Gossip Department" },
+    { name: "Stavros",   role: "Bridesmaid", title: "The Chaos Coordinator" },
+    { name: "Christina", role: "Bridesmaid", title: "The Photographer" },
+    { name: "Angela",    role: "Bridesmaid", title: "The Party Starter" },
+    { name: "Olga",      role: "Bridesmaid", title: "The Outfit Inspector" },
+    { name: "Maria",     role: "Bridesmaid", title: "The Memory Maker" },
+    { name: "Agathi",    role: "Bridesmaid", title: "The Wild Card" },
+    { name: "Marita",    role: "Bridesmaid", title: "The Emergency Contact" },
+    { name: "Marilena",  role: "Bridesmaid", title: "The Secret Weapon" }
   ]
 };
 /* ========================================================= */
 
 const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---- scallop shell drawing (original SVG) ---- */
-function shellPath(r){ // fan-shaped scallop, base at (0,0), opening upward
-  const ribs = 11, a0 = -Math.PI*0.86, a1 = -Math.PI*0.14;
-  let d = "M0,0 ";
-  for (let i=0;i<=ribs;i++){
-    const a = a0 + (a1-a0)*i/ribs;
-    const x = Math.cos(a)*r, y = Math.sin(a)*r;
-    if (i===0){ d += `L${x.toFixed(1)},${y.toFixed(1)} `; continue; }
-    const am = a0 + (a1-a0)*(i-.5)/ribs, rm = r*1.09;
-    d += `Q${(Math.cos(am)*rm).toFixed(1)},${(Math.sin(am)*rm).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)} `;
+/* ---------- dialog ---------- */
+const dlg = $("dlg");
+function openDialog(html, cls = ""){ $("dlgBody").innerHTML = html; dlg.className = cls; dlg.showModal(); }
+dlg.querySelector(".close").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+/* ---------- beach scene ---------- */
+function waveEdge(y, amp, phase){
+  // wavy shoreline edge across 2880px so it can drift seamlessly
+  let d = `M0 0 L0 ${y}`;
+  for (let x = 0; x <= 2880; x += 40){
+    const yy = y + Math.sin((x/1440)*Math.PI*4 + phase)*amp + Math.sin((x/1440)*Math.PI*10 + phase*2)*amp*.35;
+    d += ` L${x} ${yy.toFixed(1)}`;
   }
-  return d + "Z";
+  return { fill: d + ` L2880 0 Z`, line: d.replace(/^M0 0 L0/,"M0") };
 }
-function shellSVG(r, fill, rib, opacity=1){
-  const ribs = 11, a0 = -Math.PI*0.86, a1 = -Math.PI*0.14;
-  let lines = "";
-  for (let i=1;i<ribs;i++){ const a = a0+(a1-a0)*i/ribs;
-    lines += `<line x1="0" y1="0" x2="${(Math.cos(a)*r*.97).toFixed(1)}" y2="${(Math.sin(a)*r*.97).toFixed(1)}"/>`; }
-  const ear = r*.22;
-  return `<g opacity="${opacity}">
-    <path d="M${-ear},${ear*.35} L0,${-ear*.2} L${ear},${ear*.35} L${ear*.55},${ear*.75} L${-ear*.55},${ear*.75}Z" fill="${fill}"/>
-    <path d="${shellPath(r)}" fill="${fill}"/>
-    <g stroke="${rib}" stroke-width="${(r/40).toFixed(1)}" stroke-linecap="round" opacity=".55">${lines}</g>
-  </g>`;
-}
-const miniShell = `<svg viewBox="-60 -62 120 80">${shellSVG(55,"#6b4a33","#3e2b1f")}</svg>`;
+document.querySelectorAll(".scene .wave-drift").forEach((g,i) => {
+  const w = g.querySelector(".wave"), f = g.querySelector(".foam");
+  const p = waveEdge(+w.dataset.y, +w.dataset.amp, i*1.7);
+  w.setAttribute("d", p.fill); f.setAttribute("d", p.line);
+});
+$("wetPath").setAttribute("d", waveEdge(350, 14, .6).fill);
+$("seaPath").setAttribute("d", waveEdge(246, 9, 2.2).fill);
 
-function drawShellBackground(){
-  const svg = $("shellBg"), W = 1400, H = 1000;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const palette = [["#f3ebe0","#c9b59b"],["#e8d8c3","#b69a7b"],["#d99a6a","#9e5d34"],["#c9824f","#874a26"],
-                   ["#a8673f","#6b3d22"],["#f6f1ea","#d4c3ac"],["#e5c7a5","#b08860"],["#8c5233","#5a321c"]];
-  let seed = 7; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
-  let out = `<rect width="${W}" height="${H}" fill="#d9c7ae"/>`;
-  const cols = 9, rows = 8;
-  for (let rr=0; rr<rows; rr++) for (let c=0; c<cols; c++){
-    const x = c*(W/(cols-1)) + (rnd()-.5)*120 + (rr%2?80:0), y = rr*(H/(rows-1)) + 60 + (rnd()-.5)*90;
-    const r = 120 + rnd()*90, rot = rnd()*360, [f,rb] = palette[Math.floor(rnd()*palette.length)];
-    out += `<g transform="translate(${x.toFixed(0)},${y.toFixed(0)}) rotate(${rot.toFixed(0)})" filter="url(#sh)">${shellSVG(r,f,rb)}</g>`;
+function placeBeachThings(){
+  const hero = document.querySelector(".beach"), W = hero.clientWidth, H = hero.clientHeight, mobile = W < 640;
+  // shells: [left %, top %, size px, rotation]
+  const spots = mobile
+    ? [[3,33,58,-18],[80,32,54,22],[-3,49,50,12],[86,50,46,-14]]
+    : [[8,44,92,-18],[84,40,86,24],[12,82,80,10],[86,78,70,-12]];
+  $("shells").innerHTML = PARTY.shellNotes.map((n,i) => {
+    const [x,y,sz,r] = spots[i], vb = {scallop:"0 0 100 92",conch:"0 0 100 100",star:"0 0 100 100",cowrie:"0 0 100 70"}[n.icon];
+    return `<button class="shell-btn" data-i="${i}" style="left:${x}%;top:${y}%;--s:${sz}px;--r:${r}deg" aria-label="Open note: ${esc(n.title)}"><svg viewBox="${vb}"><use href="#${n.icon}"/></svg></button>`;
+  }).join("");
+  const hint = $("tapHint");
+  if (mobile){ hint.style.left = "4%"; hint.style.top = `calc(33% + 66px)`; hint.style.fontSize = "1.25rem"; }
+  else { hint.style.left = "7%"; hint.style.top = `calc(44% + 104px)`; hint.style.fontSize = ""; }
+  // pearl strand
+  const svg = $("pearlStrand"); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.style.left = 0; svg.style.top = 0;
+  const pts = [];
+  if (mobile){ // a little loose cluster on the wet sand, right of centre
+    for (let i = 0; i < 14; i++){ const t = i/13; pts.push([W*(.36 + t*.36), H*.335 + Math.sin(t*Math.PI)*-14 + Math.sin(t*9)*2]); }
+  } else {     // a long necklace draped across the bottom of the sand
+    for (let i = 0; i < 40; i++){ const t = i/39; pts.push([W*(.24 + t*.52), H*.9 + Math.sin(t*Math.PI)*H*.045 - Math.sin(t*Math.PI*2.2)*8]); }
   }
-  svg.innerHTML = `<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#3e2b1f" flood-opacity=".35"/></filter></defs>${out}`;
+  const r = mobile ? 5 : 7;
+  svg.innerHTML = `<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="rgba(110,75,51,.25)" stroke-width="1"/>` +
+    pts.map(([x,y],i) => `<circle cx="${x.toFixed(1)}" cy="${(y+1.5).toFixed(1)}" r="${r}" fill="rgba(110,75,51,.18)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r - (i%5===0?0:.6)).toFixed(1)}" fill="url(#pearl)"/>`).join("");
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".shell-btn"); if (!b) return;
+  const n = PARTY.shellNotes[+b.dataset.i]; $("tapHint").style.display = "none";
+  openDialog(`<div class="shell-note"><span class="hand">${esc(n.title)}</span><p>${esc(n.text)}</p></div>`);
+});
 
-/* ---- page 1 ---- */
+/* ---------- welcome content ---------- */
+$("welcomeText").textContent = PARTY.welcome;
 $("siteTitle").textContent = PARTY.title;
-$("siteSubtitle").textContent = PARTY.subtitle;
-$("where").innerHTML = `${PARTY.place}<br>${PARTY.dates}`;
-$("blurb").innerHTML = PARTY.blurb;
-$("brideNote").innerHTML = PARTY.brideNote || `<span class="tbc">Vicky's note is coming soon…</span>`;
-$("brideSig").textContent = PARTY.brideNote ? "— " + PARTY.brideSig : "";
-$("cdLabel").textContent = "until we fly to Paros";
-drawShellBackground();
-
+$("siteSub").textContent = PARTY.subtitle;
 function tick(){
   const diff = new Date(PARTY.flyDate) - new Date();
-  if (diff <= 0){ $("countdown").innerHTML = `<div class="cd-unit"><b>We're in Paros! 🐚</b></div>`; $("cdLabel").textContent=""; return; }
+  if (diff <= 0){ $("countdown").innerHTML = `<span class="u" style="font-size:2rem">we're in Paros!</span>`; $("tideNote").textContent = ""; return; }
   const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
-  const u = (v,l) => `<div class="cd-unit"><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`;
-  $("countdown").innerHTML = u(d,"Days")+`<div class="cd-sep">:</div>`+u(h,"Hours")+`<div class="cd-sep">:</div>`+u(m,"Mins")+`<div class="cd-sep">:</div>`+u(s,"Secs");
+  const u = (v,l) => `<span><span class="n">${String(v).padStart(2,"0")}</span><span class="u">${l}</span></span>`;
+  $("countdown").innerHTML = u(d,"days") + u(h,"hrs") + u(m,"min") + u(s,"sec");
+  $("tideNote").textContent = "until we fly to " + PARTY.place + ", " + PARTY.dates;
 }
 tick(); setInterval(tick, 1000);
 
-/* ---- page 2 ---- */
-$("itinIntro").textContent = PARTY.itineraryIntro;
-$("days").innerHTML = PARTY.days.map(d => `
-  <div class="day">
-    <div class="num">${d.label}</div><h3>${d.date}</h3>
-    <ul>${d.items.length ? d.items.map(i => `<li>${i.time ? `<b>${i.time}</b> · ` : ""}${i.what}</li>`).join("") : `<li class="tbc">Details coming soon</li>`}</ul>
-    <div class="mini-shell">${miniShell}</div>
-  </div>`).join("");
+$("openNote").onclick = () => openDialog(`
+  <span class="hand">dear girls,</span>
+  <div class="note-body" style="margin-top:14px">
+    <div class="mini"><img src="${PARTY.bride.photo}" alt="${esc(PARTY.bride.name)}"></div>
+    <div><p>${esc(PARTY.bride.note)}</p><div class="sig">love, ${esc(PARTY.bride.name)}</div></div>
+  </div>`);
 
+/* ---------- trip: days ---------- */
+let currentDay = 0;
+$("tickets").innerHTML = PARTY.days.map((d,i) =>
+  `<button class="ticket" role="tab" id="tab${i}" aria-controls="dayPanel" aria-selected="${i===0}" data-i="${i}"><b>${d.num}</b><span>${d.tab}</span></button>`).join("");
+$("tickets").addEventListener("click", e => { const b = e.target.closest(".ticket"); if (b) showDay(+b.dataset.i); });
+$("tickets").addEventListener("keydown", e => {
+  if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
+  const n = (currentDay + (e.key === "ArrowRight" ? 1 : -1) + PARTY.days.length) % PARTY.days.length; showDay(n); $("tab"+n).focus();
+});
+function showDay(i){
+  currentDay = i; const d = PARTY.days[i];
+  document.querySelectorAll(".ticket").forEach((t,k) => { t.setAttribute("aria-selected", k===i); t.tabIndex = k===i ? 0 : -1; });
+  $("dayPanel").setAttribute("aria-labelledby", "tab"+i);
+  const items = d.items.map(it => `
+    <li><time>${it.t}</time><span class="what">${esc(it.what)}</span>
+      ${it.note ? `<span class="note">${esc(it.note)}</span>` : ""}
+      ${it.options ? `<span class="opts">${it.options.map(([k,l,u]) => `<a href="${u}" target="_blank" rel="noopener">${k ? `<em>${esc(k)}</em>` : ""}${esc(l)} ↗</a>`).join("")}</span>` : ""}
+    </li>`).join("");
+  const th = d.theme;
+  const card = th ? `
+    <aside class="theme-card"><span class="tape"></span>
+      <small>Tonight's dinner theme</small>
+      <div class="theme">${esc(th.name)}</div>
+      <p class="dress"><b>${esc(th.dress)}</b><br><i>${esc(th.detail)}</i></p>
+      <div class="chips">${th.swatches.map(([n,c]) => `<div class="chip"><i style="background:${c}"></i><b>${esc(n)}</b><span>${c}</span></div>`).join("")}</div>
+      <button class="btn red" data-mood="${i}">See the mood board</button>
+    </aside>` : `
+    <aside class="theme-card" style="transform:rotate(-1deg)"><span class="tape"></span>
+      <small>Last day</small>
+      <div class="theme">See you soon, Paros</div>
+      <p class="dress">Something comfy for the ferry, and sunglasses for hiding last night.</p>
+    </aside>`;
+  $("dayPanel").innerHTML = `<div><div class="day-title">${esc(d.title)}</div><ol class="timeline">${items}</ol></div>${card}`;
+}
+$("dayPanel").addEventListener("click", e => {
+  const b = e.target.closest("[data-mood]"); if (!b) return;
+  const th = PARTY.days[+b.dataset.mood].theme;
+  openDialog(`<span class="hand">${esc(th.name)}</span>
+    <p style="font-family:var(--serif);margin-top:6px"><b>${esc(th.dress)}</b>: ${esc(th.detail)}</p>
+    <div class="mood-grid">${th.mood.map(src => `<img src="${src}" alt="Mood board for ${esc(th.name)}" loading="lazy">`).join("")}</div>
+    <div class="chips">${th.swatches.map(([n,c]) => `<div class="chip"><i style="background:${c}"></i><b>${esc(n)}</b><span>${c}</span></div>`).join("")}</div>`);
+});
+showDay(0);
+
+/* ---------- stay ---------- */
 const S = PARTY.stay;
 $("stayName").textContent = S.name;
-$("stayLoc").textContent = S.area;
 $("stayDesc").textContent = S.description;
-$("stayFacts").innerHTML = S.facts.map(f => `<span>${f}</span>`).join("");
+$("stayFacts").innerHTML = S.facts.map(f => `<li>${esc(f)}</li>`).join("");
 $("bookingLink").href = S.booking;
 const q = encodeURIComponent(S.mapQuery);
 $("mapFrame").src = `https://maps.google.com/maps?q=${q}&z=13&output=embed`;
 $("mapLink").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
-$("nearby").innerHTML = S.nearby.map(([a,b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("");
+$("nearby").innerHTML = S.nearby.map(([a,b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("");
 
-// gallery
-const gal = $("gallery"), dots = gal.querySelector(".dots");
-S.photos.forEach((p,i) => {
-  const img = document.createElement("img"); img.src = p.src; img.alt = p.alt; img.loading = i ? "lazy" : "eager";
-  gal.insertBefore(img, gal.querySelector(".gbtn"));
-  const b = document.createElement("button"); b.setAttribute("aria-label", "Photo " + (i+1)); b.onclick = () => show(i); dots.appendChild(b);
+const gal = $("gallery"), gnav = gal.querySelector(".g-nav"), gdots = gal.querySelector(".g-dots");
+S.photos.forEach(([src,alt],i) => {
+  const img = document.createElement("img"); img.src = src; img.alt = alt; if (i) img.loading = "lazy";
+  img.onclick = () => openDialog(`<img src="${src}" alt="${esc(alt)}">`, "lightbox");
+  gal.insertBefore(img, gnav);
+  const b = document.createElement("button"); b.setAttribute("aria-label", "Photo " + (i+1)); b.onclick = () => showPhoto(i); gdots.appendChild(b);
 });
-let cur = 0; const imgs = gal.querySelectorAll("img"), dbtn = dots.querySelectorAll("button");
-function show(i){ cur = (i + imgs.length) % imgs.length; imgs.forEach((im,k)=>im.classList.toggle("on",k===cur)); dbtn.forEach((b,k)=>b.classList.toggle("on",k===cur)); }
-gal.querySelector(".prev").onclick = () => show(cur-1);
-gal.querySelector(".next").onclick = () => show(cur+1);
+let cur = 0; const gimgs = gal.querySelectorAll("img"), gd = gdots.querySelectorAll("button");
+function showPhoto(i){ cur = (i + gimgs.length) % gimgs.length; gimgs.forEach((im,k) => im.classList.toggle("on", k===cur)); gd.forEach((b,k) => b.classList.toggle("on", k===cur)); }
+gnav.querySelectorAll(".arrow").forEach(b => b.onclick = () => showPhoto(cur + +b.dataset.dir));
 let tx = null; gal.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
-gal.addEventListener("touchend", e => { if (tx===null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) show(cur + (dx<0?1:-1)); tx = null; });
-show(0);
+gal.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) showPhoto(cur + (dx < 0 ? 1 : -1)); tx = null; });
+showPhoto(0);
 
-$("travelIntro").textContent = PARTY.travelIntro;
-$("costs").innerHTML = PARTY.costs.map(([a,b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("");
-$("deadlines").innerHTML = PARTY.deadlines.map(([a,b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("");
+/* ---------- money ---------- */
+$("moneyIntro").textContent = PARTY.moneyIntro;
+let paid = {}; try { paid = JSON.parse(localStorage.getItem("bach-paid") || "{}"); } catch(e) {}
+const fmt = n => "€" + n.toLocaleString("en-GB");
+function renderMoney(){
+  $("lineItems").innerHTML = PARTY.costs.map(c => `
+    <label class="line-item ${paid[c.id] ? "paid" : ""}">
+      <input type="checkbox" data-id="${c.id}" ${paid[c.id] ? "checked" : ""} ${c.noTick ? "disabled" : ""} aria-label="Mark ${esc(c.label)} as paid">
+      <span class="label"><b>${esc(c.label)}</b><small>${esc(c.note)} · ${esc(c.due)}</small>${c.link ? `<a href="${c.link}" target="_blank" rel="noopener">Book it here ↗</a>` : ""}</span>
+      <span class="amt">${c.amount ? fmt(c.amount) : (c.noTick ? "—" : "TBC")}</span>
+    </label>`).join("");
+  const total = PARTY.costs.reduce((s,c) => s + (c.amount || 0), 0);
+  const pending = PARTY.costs.some(c => c.amount === null && !c.noTick);
+  $("total").textContent = fmt(total) + (pending ? " + gift" : "");
+  const tickable = PARTY.costs.filter(c => !c.noTick);
+  $("receipt").classList.toggle("done", tickable.every(c => paid[c.id]));
+}
+$("lineItems").addEventListener("change", e => {
+  paid[e.target.dataset.id] = e.target.checked;
+  try { localStorage.setItem("bach-paid", JSON.stringify(paid)); } catch(err) {}
+  renderMoney();
+});
+renderMoney();
 $("payNote").textContent = PARTY.payNote;
+$("deadlines").innerHTML = PARTY.costs.filter(c => !c.noTick).map(c => `<li><span>${esc(c.label)}</span><span>${esc(c.due)}</span></li>`).join("");
 $("payHandle").textContent = PARTY.payHandle;
 
-/* ---- page 3 ---- */
-$("crewName").textContent = PARTY.crewName;
-const tilts = [-4,3,-2,5,-3,2,-5,4,-1,3,-3];
-$("crewGrid").innerHTML = PARTY.crew.map((m,i) => `
-  <div class="polaroid" style="transform:rotate(${tilts[i%tilts.length]}deg)">
-    <div class="role">${m.role}</div>
-    <div class="photo"><img src="images/crew/${m.name.toLowerCase()}.jpg" alt="${m.name}" onerror="this.replaceWith(document.createRange().createContextualFragment(miniShell))"></div>
-    <div class="name">${m.name}</div>
-    <div class="tag">${m.tag}</div>
+/* ---------- extras ---------- */
+const stamps = ["scallop","conch","star","cowrie","scallop","star"];
+$("postcards").innerHTML = PARTY.extras.map((x,i) => `
+  <div class="pc" tabindex="0" role="button" aria-label="${esc(x.name)}: turn over for details" style="--c:${x.color};transform:rotate(${[-1.5,1,-.6,1.4,-1,.8][i%6]}deg)">
+    <div class="pc-in">
+      <div class="pc-face pc-front">
+        <span class="stamp"><svg viewBox="0 0 100 100" width="34"><use href="#${stamps[i%6]}"/></svg></span>
+        <span class="hand">${esc(x.name)}</span>
+        <span class="price">${esc(x.price)}</span>
+        <span class="flip-hint">tap to turn over</span>
+      </div>
+      <div class="pc-face pc-back"><p>${esc(x.text)}</p><a href="${x.link[1]}" target="_blank" rel="noopener">${esc(x.link[0])} ↗</a></div>
+    </div>
   </div>`).join("");
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const card = e.target.closest(".pc, .polaroid"); if (card) card.classList.toggle("flip");
+});
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".pc, .polaroid")){ e.preventDefault(); e.target.classList.toggle("flip"); }
+});
 
-/* ---- footer ---- */
-$("footLine").textContent = "Here's to Vicky!";
-$("footMeta").textContent = `${PARTY.place} · ${PARTY.dates}`;
+/* ---------- crew ---------- */
+$("crewName").textContent = PARTY.crewName;
+const tilts = [-3,2.5,-1.5,3.5,-2.5,1.5,-3.5,2,-1,3,-2];
+const polaroid = (m, i, big) => `
+  <div class="polaroid ${big ? "big" : ""}" tabindex="0" role="button" aria-label="${esc(m.name)}: turn over to see her title" style="--r:${big ? -2 : tilts[i % tilts.length]}deg;--tr:${i%2 ? 5 : -4}deg">
+    <span class="tape"></span>
+    <div class="pol-in">
+      <div class="pol-face"><div class="photo"><img src="${m.photo}" alt="${esc(m.name)}" loading="lazy" onerror="this.style.display='none'"></div><div class="name">${esc(m.name)}</div></div>
+      <div class="pol-face pol-back"><small>${esc(m.role)}</small><div class="title">${esc(m.title)}</div><div class="who">${esc(m.name)}</div></div>
+    </div>
+  </div>`;
+$("brideFeature").innerHTML = polaroid({ name: PARTY.bride.name, role: "The one we're all here for", title: "The Bride", photo: PARTY.bride.photo }, 0, true);
+$("crewGrid").innerHTML = PARTY.crew.map((m,i) => polaroid({ ...m, photo: m.photo || `images/crew/${m.name.toLowerCase()}.jpg` }, i)).join("");
 
-/* ---- page routing ---- */
+/* ---------- footer ---------- */
+$("footLine").textContent = "here's to Vicky";
+$("footMeta").textContent = `${PARTY.place}, ${PARTY.dates}`;
+
+/* ---------- routing + nav ---------- */
+const nav = $("nav");
 function route(){
-  const id = (location.hash || "#home").slice(1);
-  const page = ["home","trip","crew"].includes(id) ? id : (id === "stay" ? "trip" : "home");
-  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
-  document.querySelectorAll("nav ul a").forEach(a => a.classList.toggle("active", a.dataset.page === page));
-  if (id === "stay") setTimeout(() => $("stay").scrollIntoView(), 50); else window.scrollTo(0,0);
+  const id = (location.hash || "#welcome").slice(1);
+  const page = ["welcome","trip","crew"].includes(id) ? id : (id === "stay" ? "trip" : "welcome");
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "page-" + page));
+  document.querySelectorAll(".nav ul a").forEach(a => a.dataset.page === page ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  if (id === "stay") setTimeout(() => $("stay").scrollIntoView(), 30); else window.scrollTo(0,0);
+  if (page === "welcome") placeBeachThings();
+  onScroll();
 }
-window.addEventListener("hashchange", route); route();
+function onScroll(){ const onBeach = $("page-welcome").classList.contains("on") && scrollY < innerHeight*.6; nav.classList.toggle("solid", !onBeach); }
+addEventListener("scroll", onScroll, {passive:true});
+addEventListener("resize", () => { if ($("page-welcome").classList.contains("on")) placeBeachThings(); });
+addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>

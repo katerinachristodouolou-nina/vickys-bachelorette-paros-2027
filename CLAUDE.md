@@ -5,8 +5,10 @@ A website (three tabs: Welcome, The Trip, The Crew — hash routing in one file)
 ## How the site is built
 - Everything lives in `index.html`: HTML, CSS (in `<style>`) and JavaScript (in `<script>`). No build step, no frameworks.
 - All party content (title, blurb, bride's note, countdown date, itinerary, villa, costs, deadlines, crew) lives in the `PARTY` object near the bottom of `index.html`. Change content there, not in the HTML markup.
-- Theme: "Seashells & Wedding Bells" — pearl, white, cream, brown and red. Colours are CSS variables in `:root`. Fonts: Playfair Display (headings), Pinyon Script (red script accents), Jost (body).
-- Villa photos live in `images/stay/`; crew photos go in `images/crew/<firstname>.jpg` (lowercase) and show on polaroids in black and white, with a shell placeholder until added.
+- Theme: coastal and chic, "Seashells & Wedding Bells". Nude sand, white, driftwood brown and light Aegean blue, with all hand-lettering in red. Colours are CSS variables in `:root`. Fonts: Bodoni Moda (headings), Mrs Saint Delafield (red hand-lettering), Instrument Sans (body).
+- The welcome page is an animated beach (SVG waves washing up the sand, a pearl strand, hand-drawn shells you can tap for notes). Keep it the one big moment; the rest is quieter scrapbook detail (tape, flipping polaroids and postcards, ticket day picker, tick-off receipt, dinner-theme swatch cards with mood boards in a pop-up).
+- Mood boards live in `images/mood/`; the bride photo is `images/vicky.jpg`.
+- Villa photos live in `images/stay/`; crew photos are `images/crew/<firstname>.jpg` (lowercase, 4:5 crop).
 
 ## Rules
 - Keep it one self-contained `index.html` unless asked otherwise. Images go in an `images/` folder.
